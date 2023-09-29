@@ -115,7 +115,7 @@ defineComponents([
 ])
 ```
 
-Registration is done with the help of a `defineComponents` function which can be imported from our sdk. To learn more about component registration, please check the dedicated page.
+Registration is done with the help of a `defineComponents` function which can be imported from our sdk. To learn more about component registration, please check the [dedicated page](https://github.com/contentful/experience-builder/wiki/Component-registration).
 
 As you can see from the code above, for each component, we also import their component definition.
 
