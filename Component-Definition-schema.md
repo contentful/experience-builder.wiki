@@ -30,15 +30,38 @@ name  |  true  |  string  |  undefined  |  User friendly name of the registered 
 category  |  false  |  string  |  undefined  |  Arbitrary string. All component definitions which have the same `category` value will be grouped together within the experience builder
 children  |  false  |  boolean  |  false  |  Indicates whether such component supports nesting. If `true` - such component can be used as a container and other components can be nested within as `children` elements
 thumbnailUrl  |  false  |  boolean  |  undefined  |  The image provided will be rendered within the registered component card in the experience builder
-variables  |  true  |  object  |  undefined  |  Key-value pair, where key is the prop name and value is the prop definition
+variables  |  true  |  object  |  undefined  |  Key-value pair, where key is the prop name (defined by component implementation) and value is the prop definition
 builtInStyles  |  false  |  Array<string>  |  [`cfMargin`]  |  For each value provided, experience builder UI will render a dedicated control, which enables users to select a style value. Such style value will then be provided into the registered component as `className` prop. Possible values: [`cfHorizontalAlignment`, `cfVerticalAlignment`, `cfMargin`, `cfPadding`, `cfBackgroundColor`, `cfWidth`, `cfMaxWidth`, `cfHeight`, `cfFlexDirection`, `cfFlexWrap`, `cfBorder`, `cfGap`, `cfBackgroundImageUrl`, `cfBackgroundImageScaling`, `cfBackgroundImageAlignment`]
 
-### Prop Definition
+### Variable Definition
+
 Property  |  Required  | Value Type |  Default Value  |  Description
 ---|---|---|---|---
 type  |  true  |  string  |  undefined  |  Data type of the prop, expected by a component. Possible values: `Text`, `RichText`, `Number`, `Date`, `Boolean`, `Location`, `Object`
 validations  |  false  |  object  |  undefined  |  At the moment only `in` validation is implemented, which allows to define pre-defined values, which will be displayed in experience builder `<select>` control
-group  |  false  |  string  |  'content'  |  Possible values: `group`, `content`. Marks a prop as a visual setting if `group` is provided. Values for visual settings get hardcoded in the experience entry and do not allow binding (getting a value by a reference from an existing entry or asset)
+group  |  false  |  string  |  'content'  |  Possible values: `style`, `content`. Marks a prop as a design variable if `style` is provided. Design variables get hardcoded in the experience entry and do not allow binding (getting a value by a reference from an existing entry or asset)
 description  |  false  |  string  |  undefined  | Description to the variable. Can be a place to give a user friendly explanation of the variable's purpose. A hint will be rendered as part of the control in experience builder UI
-displayName  |  false  |  string  |  undefined  | User friendly name of the prop. Will be rendered in expereince builder UI
+displayName  |  false  |  string  |  undefined  | User friendly name of the prop. Will be rendered in experience builder UI
 defaultValue  |  false  |  any  |  undefined  | A value, which will be used by default if no value for a prop has been selected. The value type must match the expected value type by the component. Eg: `boolean` if component prop expects `boolean`
+
+### Variable types in experience builder
+
+Experience builder divides all variables into two types: `Design` and `Content`
+
+#### Design variables
+
+Design variables are variables that allow to change visual representation of a component. We believe, that such values are not part of the Data Domain and hence should not be stored in Entries or Assets and can be set by the user for each component on the go.
+
+To make a variable a `Design` variable, set `group` to `style` in its variable definition
+
+Such variables are rendered in a specific tab - Design tab. Below you can see an example of some variables and their respective controls.
+
+#### Content variables
+
+Content variables are variables that provide data for your components. Such data is part of your Data Domain and you are probably already storing it in Entries or Assets.
+
+Values for such variables can be provided as one-offs, typing them manually, or could be instead taken by reference from existing Entries or Assets. We call such operation - `Binding`.
+
+To make a variable a `Content` variable, set `group` to `content` in its variable definition.
+
+Such variables are rendered in a specific tab - Content tab. Below you can see an example of some variables and their respective controls.
