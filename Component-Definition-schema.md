@@ -30,7 +30,7 @@ name  |  true  |  string  |  undefined  |  User friendly name of the registered 
 category  |  false  |  string  |  undefined  |  Arbitrary string. All component definitions which have the same `category` value will be grouped together within the experience builder
 children  |  false  |  boolean  |  false  |  Indicates whether such component supports nesting. If `true` - such component can be used as a container and other components can be nested within as `children` elements
 thumbnailUrl  |  false  |  boolean  |  undefined  |  The image provided will be rendered within the registered component card in the experience builder
-variables  |  true  |  object  |  undefined  |  Key-value pair, where key is the prop name (defined by component implementation) and value is [the prop definition](https://github.com/contentful/experience-builder/wiki/Component-Definition-schema#variable-definition)
+variables  |  true  |  object  |  undefined  |  Key-value pair, where key is the prop name (defined by component implementation) and value is [the variable definition](https://github.com/contentful/experience-builder/wiki/Component-Definition-schema#variable-definition)
 builtInStyles  |  false  |  Array<string>  |  [`cfMargin`]  |  For each value provided, experience builder UI will render a dedicated control, which enables users to select a style value. Such style value will then be provided into the registered component as `className` prop. Possible values: [`cfHorizontalAlignment`, `cfVerticalAlignment`, `cfMargin`, `cfPadding`, `cfBackgroundColor`, `cfWidth`, `cfMaxWidth`, `cfHeight`, `cfFlexDirection`, `cfFlexWrap`, `cfBorder`, `cfGap`, `cfBackgroundImageUrl`, `cfBackgroundImageScaling`, `cfBackgroundImageAlignment`]
 
 ### Variable Definition
