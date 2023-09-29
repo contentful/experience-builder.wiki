@@ -197,4 +197,4 @@ export const Image = ({
 }
 ```
 
-To learn more about the component definitions and what features they provide, please refer to the dedicated page.
+To learn more about the component definitions and what features they provide, please refer [to the dedicated page](https://github.com/contentful/experience-builder/wiki/Component-Definition-schema).
