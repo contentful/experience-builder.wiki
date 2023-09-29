@@ -48,26 +48,6 @@ import {
 } from '@contentful/experience-builder'
 import { createClient } from 'contentful'
 
-import { Button, Image } from '../components'
-
-import { buttonComponentDefinition } from '../components/Button'
-import { imageComponentDefinition } from '../components/Image'
-
-// register components
-defineComponents([
-  {
-    // component to register
-    component: Button,
-    // component's definition
-    definition: buttonComponentDefinition
-  },
-  {
-    component: Image,
-    definition: imageComponentDefinition
-  },
-  // ... repeat until you register all the necessary component
-])
-
 // you can reuse existing contentful client if you already have it in your project
 const client = createClient({
   // your space id
@@ -100,3 +80,118 @@ const Home = () => {
   );
 }
 ```
+
+We have defined the editable portion of our page (in this example it is the entire page).
+
+## Registering components
+
+Now we need to import all the components, which we want to register and write component definitions for them.
+
+To make this part reusable, we will do it in a separate file
+
+```ts
+// src/registerComponents.ts
+
+import { defineComponents } from '@contentful/experience-builder'
+
+import { Button, Image } from './components'
+
+import { buttonComponentDefinition } from './components/Button'
+import { imageComponentDefinition } from './components/Image'
+
+// register components
+defineComponents([
+  {
+    component: Button,
+    definition: buttonComponentDefinition
+  },
+  {
+    component: Image,
+    definition: imageComponentDefinition
+  }
+])
+```
+
+Registration is done with the help of a `defineComponents` function which can be imported from our sdk. To learn more about component registration, please check the dedicated page.
+
+As you can see from the code above, for each component, we also import their component definition.
+
+A component definition is a javascript object which describes which properties a component supports, their data type, as well as extra options  for structure and better UX in the experience builder.
+
+Below you can see an example of a component definition for an Image component and the corresponding react component
+
+```ts
+// src/components/Image.tsx
+
+import React from 'react';
+
+import type { ComponentDefinition } from '@contentful/experience-builder';
+
+export const imageComponentDefinition: ComponentDefinition = {
+  id: 'Image',
+  name: 'Image',
+  category: 'Components',
+  variables: {
+    imageUrl: {
+      displayName: 'ImageUrl',
+      type: 'Text',
+      defaultValue: 'https://picsum.photos/500',
+    },
+    width: {
+      displayName: 'Width',
+      type: 'Number',
+      defaultValue: 500,
+      group: 'style'
+    },
+    height: {
+      displayName: 'Height',
+      type: 'Number',
+      defaultValue: 500,
+      group: 'style',
+    },
+    altText: {
+      type: 'Text',
+      displayName: 'Alt Text',
+      defaultValue: 'value2',
+      group: 'style',
+      // restricts the values to the pre-defined list of options
+      validations: {
+        in: [
+          { value: 'value1', displayName: 'Parrots' },
+          { value: 'value2', displayName: 'Alpaca' }
+        ]
+      }
+    }
+  }
+}
+
+type ImageProps = {
+  imageUrl: string;
+  className?: string;
+  width?: number;
+  height?: number;
+  altText?: string;
+}
+
+export const Image = ({
+  imageUrl,
+  width = 500,
+  height = 500,
+  altText,
+  className,
+  ...ctflProps,
+}: ImageProps) => {
+  return (
+    <img
+      className={className}
+      src={imageUrl}
+      alt={altText}
+      width={width}
+      height={height}
+      {...ctflProps}
+    />
+  );
+}
+```
+
+To learn more about the component definitions and what features they provide, please refer to the dedicated page.
