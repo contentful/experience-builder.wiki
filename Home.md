@@ -48,6 +48,9 @@ import {
 } from '@contentful/experience-builder'
 import { createClient } from 'contentful'
 
+// the file where components are registered. The code is provided further in this document
+import '@/registerComponents';
+
 // you can reuse existing contentful client if you already have it in your project
 const client = createClient({
   // your space id
