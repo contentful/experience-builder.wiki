@@ -1,5 +1,3 @@
-# Experience Builder SDK
-
 Welcome to the experience-builder wiki!
 
 Experience builder is a new product in development by Contentful. We aim to provide an ability to build new experiences without required coding skills. Developers can set up their page in such a way, which would allow their team mates to make changes to the page without coding skills and without relying on a developer.
