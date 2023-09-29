@@ -61,7 +61,15 @@ To make a variable a `Content` variable, set `group` to `content` in its variabl
 Such variables are rendered in a specific tab - Content tab.
 
 &nbsp;
+
 &nbsp;
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
 &nbsp;
 
 #### Design variables
