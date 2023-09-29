@@ -48,15 +48,9 @@ defaultValue  |  false  |  any  |  undefined  | A value, which will be used by d
 
 Experience builder divides all variables into two types: `Design` and `Content`
 
-#### Design variables
-
-Design variables are variables that allow to change visual representation of a component. We believe, that such values are not part of the Data Domain and hence should not be stored in Entries or Assets and can be set by the user for each component on the go.
-
-To make a variable a `Design` variable, set `group` to `style` in its variable definition
-
-Such variables are rendered in a specific tab - Design tab. Below you can see an example of some variables and their respective controls.
-
 #### Content variables
+
+<img align="left" src="https://github.com/contentful/experience-builder/assets/4171202/ef1e0882-e623-43f3-9110-7d5cf9cdf303" alt="Content ab in experience builder with expanded control to show binding" />
 
 Content variables are variables that provide data for your components. Such data is part of your Data Domain and you are probably already storing it in Entries or Assets.
 
@@ -64,4 +58,18 @@ Values for such variables can be provided as one-offs, typing them manually, or 
 
 To make a variable a `Content` variable, set `group` to `content` in its variable definition.
 
-Such variables are rendered in a specific tab - Content tab. Below you can see an example of some variables and their respective controls.
+Such variables are rendered in a specific tab - Content tab.
+
+&nbsp;
+&nbsp;
+&nbsp;
+
+#### Design variables
+
+<img align="left" src="https://github.com/contentful/experience-builder/assets/4171202/5f272dca-e124-4ac2-97b0-884d1e82c55e" alt="Design tab of experience builder" />
+
+Design variables are variables that allow to change visual representation of a component. We believe, that such values are not part of the Data Domain and hence should not be stored in Entries or Assets and can be set by the user for each component on the go.
+
+To make a variable a `Design` variable, set `group` to `style` in its variable definition
+
+Such variables are rendered in a specific tab - Design tab.
