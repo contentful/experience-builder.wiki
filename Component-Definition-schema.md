@@ -50,7 +50,7 @@ Experience builder divides all variables into two types: `Design` and `Content`
 
 #### Content variables
 
-<img align="left" src="https://github.com/contentful/experience-builder/assets/4171202/ef1e0882-e623-43f3-9110-7d5cf9cdf303" alt="Content ab in experience builder with expanded control to show binding" />
+<img align="left" src="https://github.com/contentful/experience-builder/assets/4171202/a6e7c9ea-f1ec-44a8-9209-3adf74303a38" alt="Content ab in experience builder with expanded control to show binding" />
 
 Content variables are variables that provide data for your components. Such data is part of your Data Domain and you are probably already storing it in Entries or Assets.
 
@@ -62,7 +62,7 @@ Such variables are rendered in a specific tab - Content tab.
 
 #### Design variables
 
-<img align="left" src="https://github.com/contentful/experience-builder/assets/4171202/5f272dca-e124-4ac2-97b0-884d1e82c55e" alt="Design tab of experience builder" />
+<img align="left" src="https://github.com/contentful/experience-builder/assets/4171202/d5c041eb-af4c-42db-ad67-e45073d41de3" alt="Design tab of experience builder" />
 
 Design variables are variables that allow to change visual representation of a component. We believe, that such values are not part of the Data Domain and hence should not be stored in Entries or Assets and can be set by the user for each component on the go.
 
