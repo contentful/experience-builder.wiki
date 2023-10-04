@@ -29,6 +29,8 @@ The configuration consists of the following steps:
 
 Depending on your framework of choice, your configuration will be slightly different, however below you will see a simplified example of the configuration.
 
+Below you will find step by step explanation of the setup process. If you are looking for complete examples, you can find them [on the dedicated Wiki page](https://github.com/contentful/experience-builder/wiki/Setup-examples)
+
 ## Import and configuration of the sdk
 
 With our sdk, you can build an entire page from ground up and make it editable, or you could make a specific part of your page editable, like for example just make a "Hero banner" editable, or a "Contact us" section.
