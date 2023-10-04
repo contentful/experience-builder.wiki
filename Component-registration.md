@@ -63,7 +63,7 @@ defineComponents([
 
 This approach should fit better in case you render your pages on the server side, or in case you wanted to create one file with all the component registrations that you import once.
 
-> Note! At the moment of writing, the sdk doesn't render the page on the server, so server side rendering is not supported yet
+> Note! At the moment of writing, the sdk doesn't support pre-fetching on the server, so server side generation is not supported yet
 
 ### Registration within the react lifecycle
 
