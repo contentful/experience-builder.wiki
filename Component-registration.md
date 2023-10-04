@@ -8,7 +8,7 @@ In order to fully support experience builder, your registered components must ma
   - `data-cf-node-block-id`
   - `data-cf-node-block-type`
 
-As we develop this product, the list of required props might change, so it is recommended to register components that support `props spreading` as in the example below:
+As we develop this product, the list of required props might change, so it is recommended to register components that support `props spreading` as in the example below (`expBuilderProps`):
 
 ```tsx
 import React, { ReactNode } from 'react';
