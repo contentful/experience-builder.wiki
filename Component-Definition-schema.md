@@ -60,6 +60,18 @@ To make a variable a `Content` variable, set `group` to `content` in its variabl
 
 Such variables are rendered in a specific tab - Content tab.
 
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
 #### Design variables
 
 <img align="left" src="https://github.com/contentful/experience-builder/assets/4171202/d5c041eb-af4c-42db-ad67-e45073d41de3" alt="Design tab of experience builder" />
