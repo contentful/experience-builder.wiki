@@ -31,6 +31,10 @@ export const Anchor = ({ href, rel, target = '_self', children, ...expBuilderPro
 
 ## Component Registration
 
+Component registration consists of 2 steps:
+* writing a [component definition](https://github.com/contentful/experience-builder/wiki/Component-Definition-schema)
+* registering a component with the help of `defineComponents` function
+
 Our sdk enables you to handle component registrations in 2 possible ways:
 * outside of the react lifecycle
 * within the react lifecycle (from useEffect)
