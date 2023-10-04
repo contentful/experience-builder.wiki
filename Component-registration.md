@@ -11,7 +11,25 @@ In order to fully support experience builder, your registered components must ma
 As we develop this product, the list of required props might change, so it is recommended to register components that support `props spreading` as in the example below:
 
 ```tsx
+import React, { ReactNode } from 'react';
+
+type AnchorProps = {
+  href: string;
+  rel?: string;
+  target?: string;
+  chilren: ReactNode
+}
+
+export const Anchor = ({ href, rel, target = '_self', children, ...expBuilderProps }: AnchorProps) => {
+  return (
+    <a href={href} rel={rel} target={target} {...expBuilderProps}>
+       {children}
+    </a>
+  );
+}
 ```
+
+## Component Registration
 
 Our sdk enables you to handle component registrations in 2 possible ways:
 * outside of the react lifecycle
@@ -19,7 +37,7 @@ Our sdk enables you to handle component registrations in 2 possible ways:
 
 Below you can see examples of both:
 
-## Registration outside of the react lifecycle (recommended)
+### Registration outside of the react lifecycle (recommended)
 
 We believe that it would be safer and more reliable to register all components from the very beginning, so this example is our recommended way of component registration.
 
@@ -47,7 +65,7 @@ This approach should fit better in case you render your pages on the server side
 
 > Note! At the moment of writing, the sdk doesn't render the page on the server, so server side rendering is not supported yet
 
-## Registration within the react lifecycle
+### Registration within the react lifecycle
 
 You can also get `defineComponents` function returned from the `useExperienceBuilder` hook.
 
