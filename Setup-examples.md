@@ -1,7 +1,5 @@
 Setup and configuration examples
 
-# Setup Examples
-
 ## Example Component:
 
 ```tsx
