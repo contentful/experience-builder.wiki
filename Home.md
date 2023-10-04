@@ -8,7 +8,7 @@ You can see an overview of experience builder <a href="https://www.contentful.co
 
 # Installation
 
-This document contains instruction of how to connect your project to experience builder. If you are interested to learn more about how to configure the experience builder in our Contentful web app, please check <a href="https://contentful.com/developers/docs/tutorials/general/experience-builder/" target="_blank" rel="noopener noreferrer">this tutorial</a> published on our web site.
+If you would like to go through a guided example of experience builder setup, you can check <a href="https://contentful.com/developers/docs/tutorials/general/experience-builder/" target="_blank" rel="noopener noreferrer">this tutorial</a> published on our web site.
 
 For npm:
 ```
