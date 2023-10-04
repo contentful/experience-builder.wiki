@@ -4,7 +4,7 @@ Experience builder is a new product in development by Contentful. We aim to prov
 
 **At the moment of writing it is in private testing. Please reach out to us if you are interested to try it out.**
 
-You can see an overview of experience builder [in our help center](https://www.contentful.com/help/experience-builder-best-practices/)
+You can see an overview of experience builder <a href="https://www.contentful.com/help/experience-builder-best-practices/" target="_blank" rel="noopener noreferrer">in our help center</a>
 
 # Installation
 
