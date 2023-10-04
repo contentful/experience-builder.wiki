@@ -26,10 +26,10 @@ Below you can find a table of all supported properties of a component definition
 Property  |  Required  | Value Type |  Default Value  |  Description
 ---|---|---|---|---
 id  |  true  |  string  |  undefined  |  Unique arbitrary string. Will be used to identify the component that has to render at a certain place on a page|
-name  |  true  |  string  |  undefined  |  <img src="https://github.com/contentful/experience-builder/assets/4171202/7abbf49e-0e31-45f5-b477-68a3c0032be1" alt="Registered component card with name on it" align="right" /> User friendly name of the registered component, which will be rendered to the user within the experience builder
-category  |  false  |  string  |  undefined  |  <img src="https://github.com/contentful/experience-builder/assets/4171202/170dafab-1852-43df-b8a8-3d6e1a238be6" alt="Grouped registered components" align="right" /> Arbitrary string. All component definitions which have the same `category` value will be grouped together within the experience builder. 
+name  |  true  |  string  |  undefined  |  <img src="https://github.com/contentful/experience-builder/assets/4171202/8476b90f-4877-484d-8aa1-79ed33919262" alt="Registered component card with name on it" align="right" /> User friendly name of the registered component, which will be rendered to the user within the experience builder
+category  |  false  |  string  |  undefined  |  <img src="https://github.com/contentful/experience-builder/assets/4171202/1ed32367-7911-4091-b618-1507d34a5c98" alt="Grouped registered components" align="right" /> Arbitrary string. All component definitions which have the same `category` value will be grouped together within the experience builder. 
 children  |  false  |  boolean  |  false  |  Indicates whether such component supports nesting. If `true` - such component can be used as a container and other components can be nested within as `children` elements
-thumbnailUrl  |  false  |  boolean  |  undefined  |  <img src="https://github.com/contentful/experience-builder/assets/4171202/7abbf49e-0e31-45f5-b477-68a3c0032be1" alt="Registered component card with thumbnail image on it" align="right" /> The image provided will be rendered within the registered component card in the experience builder
+thumbnailUrl  |  false  |  boolean  |  undefined  |  <img src="https://github.com/contentful/experience-builder/assets/4171202/8476b90f-4877-484d-8aa1-79ed33919262" alt="Registered component card with thumbnail image on it" align="right" /> The image provided will be rendered within the registered component card in the experience builder
 variables  |  true  |  object  |  undefined  |  Key-value pair, where key is the prop name (defined by component implementation) and value is [the variable definition](https://github.com/contentful/experience-builder/wiki/Component-Definition-schema#variable-definition)
 builtInStyles  |  false  |  Array<string>  |  [`cfMargin`]  |  For each value provided, experience builder UI will render a dedicated control, which enables users to select a style value. Such style value will then be provided into the registered component as `className` prop. Possible values: [`cfHorizontalAlignment`, `cfVerticalAlignment`, `cfMargin`, `cfPadding`, `cfBackgroundColor`, `cfWidth`, `cfMaxWidth`, `cfHeight`, `cfFlexDirection`, `cfFlexWrap`, `cfBorder`, `cfGap`, `cfBackgroundImageUrl`, `cfBackgroundImageScaling`, `cfBackgroundImageAlignment`]
 
@@ -59,18 +59,6 @@ Values for such variables can be provided as one-offs, typing them manually, or 
 To make a variable a `Content` variable, set `group` to `content` in its variable definition.
 
 Such variables are rendered in a specific tab - Content tab.
-
-&nbsp;
-
-&nbsp;
-
-&nbsp;
-
-&nbsp;
-
-&nbsp;
-
-&nbsp;
 
 #### Design variables
 
