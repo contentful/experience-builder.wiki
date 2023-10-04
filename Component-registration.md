@@ -1,3 +1,18 @@
+## Component requirements
+
+In order to fully support experience builder, your registered components must match the following requirements:
+* Handle `className` property, to enable experience builder to apply styles to the instance of a registered component
+* Handle `onMouseDown`, `onClick` props. Experience builder prevents native click events (to avoid unnecessary redirects)
+* Handle the following props which enable canvas interactions to function properly:
+  - `data-cf-node-id`
+  - `data-cf-node-block-id`
+  - `data-cf-node-block-type`
+
+As we develop this product, the list of required props might change, so it is recommended to register components that support `props spreading` as in the example below:
+
+```tsx
+```
+
 Our sdk enables you to handle component registrations in 2 possible ways:
 * outside of the react lifecycle
 * within the react lifecycle (from useEffect)
@@ -6,7 +21,9 @@ Below you can see examples of both:
 
 ## Registration outside of the react lifecycle (recommended)
 
-In order to use it, import the `defineComponents` directly from our side sdk
+We believe that it would be safer and more reliable to register all components from the very beginning, so this example is our recommended way of component registration.
+
+In order to apply it, import the `defineComponents` directly from our side sdk
 
 ```ts
 import { defineComponents } from '@contentful/experience-builder'
@@ -62,9 +79,4 @@ const MyPage = () => {
 As you can see, the function is identical and is used the same way, however you have to register your components during a client run due to the `useEffect`.
 
 It can become useful in case for some reason you prefer to not register some components from the start and instead register them later dynamically.
-
-## Recommended approach
-
-We believe that it would be safer and more reliable to register all components from the very beginning, so the first example would be our recommended way of component registration
-
 
