@@ -81,3 +81,73 @@ Design variables are variables that allow to change visual representation of a c
 To make a variable a `Design` variable, set `group` to `style` in its variable definition
 
 Such variables are rendered in a specific tab - Design tab.
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+### Using built in styles
+You can enable the built in style widgets that are out of the box supported in sections and containers for your imported components. 
+
+```tsx
+import type { ComponentDefinition } from '@contentful/experience-builder';
+
+export const subheadingComponentDefinition: ComponentDefinition = {
+  id: 'subheading',
+  name: 'Subheading',
+  builtInStyles: ['cfMargin', 'cfPadding', 'cfBackgroundColor'],
+  variables: {
+     // other configuration
+  }
+}
+```
+
+By including the builtInStyles  attribute in the definition like above we have enabled the following built in styles:
+* Margin
+* Padding
+* Background
+
+These options will now appear in the Design tab when we select a Subheading component. Once we select the desired styles these will be applied to the component as shown below:
+
+<img src="https://github.com/contentful/experience-builder/assets/4171202/5083cbfd-7bd5-4f68-ae5a-bf5edd26b41a" width="50%" alt="Design tab with inherited default controls for margin padding and background styles" />
+
+**Important to note:**
+* `Margin` widget is by default enabled for all components. You can set `builtInStyles` to `[]` in order to disable it.
+* The component needs to accept `className` property for this feature to work. In other cases changes in the Design tab will have no effect on the component.
+
