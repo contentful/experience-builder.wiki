@@ -69,7 +69,7 @@ This approach should fit better in case you render your pages on the server side
 
 > Note! At the moment of writing, the sdk doesn't support pre-fetching on the server, so server side generation is not supported yet
 
-### Registration within the react lifecycle
+### Registration within the react lifecycle (deprecated)
 
 You can also get `defineComponents` function returned from the `useExperienceBuilder` hook.
 
