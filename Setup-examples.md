@@ -45,7 +45,7 @@ const client = createClient({
   accessToken: process.env.CTFL_TOKEN, // needs to be preview token if host = 'preview.contentful.com' and delivery token if 'cdn.contentful.com'
 });
 
-// 1. Define components outside of React (or within React - see 2.5)
+// 1. Define components outside of React
 defineComponents([
   {
     component: MyButton, // definition can be seen at the top of this file
@@ -151,7 +151,7 @@ const client = createClient({
 */
 const mode = 'preview';
 
-// 1. Define components outside of React (or within React - see 2.5)
+// 1. Define components outside of React
 defineComponents([
   {
     component: MyButton, // definition can be seen at the top of this file
@@ -408,6 +408,22 @@ function SlugPage({
 The following example shows the SSG support for rendering gatsby pages
 ```ts
 // gatsby-node.js
+const path = require('path');
+const { fetchers } = require('@contentful/experience-builder');
+import { createClient } from 'contentful'
+
+const mode = process.env.GATSBY_IS_PREVIEW === 'true' ? 'preview' : 'delivery';
+
+// Supported values: 'preview.contentful.com' or 'cdn.contentful.com'
+const host = mode === 'preview' ? 'preview.contentful.com' : 'cdn.contentful.com';
+
+const client = createClient({
+  space: process.env.CTFL_SPACE_ID,
+  environment: process.env.CTFL_ENV_ID,
+  host, 
+  // needs to be preview token if host = 'preview.contentful.com' and delivery token if 'cdn.contentful.com'
+  accessToken: process.env.CTFL_TOKEN
+});
 
 exports.createPages = async ({ graphql, actions, reporter }) => {
    const { createPage } = actions;
@@ -431,30 +447,60 @@ exports.createPages = async ({ graphql, actions, reporter }) => {
       }
    `);
 
+   if (response.errors) {
+      // handle errors
+   }
+
    const { nodes } = response.data.allContentfulExperience;
+
+   for (const node of nodes) {
+      const { slug, title, node_locale: localeCode, contentful_id, sys } = node;
+      
+      // at the moment of writing, we only support CDA/CPA response format, hence we can not use the data we fetched via graphql
+      const experienceEntry = await fetchers.fetchExperienceEntry({
+         client,
+         experienceTypeId: sys.contentType.sys.id
+         locale: localeCode,
+         identifier: {
+           id: contentful_id
+         }
+      });
+
+      const { entries, assets } = await fetchers.fetchReferencedEntities({
+         client,
+         experienceEntry,
+         locale: localeCode
+      });
+
+      createPage({
+         path: `/experience/${slug},
+         component: path.resolve('src/templates/experiencePage.js'),
+         context: {
+            title,
+            expMode: mode,
+            experienceEntry,
+            referencedEntries,
+            referencedAssets,
+            locale: localeCode
+         }
+      });
+   }
 };
 ```
 
 ```tsx
-import React, { useEffect, useMemo } from 'react'
+// src/templates/experiencePage.js
+import React from 'react'
 import {
   createExperience,
   ExperienceRoot,
   defineComponents
 } from '@contentful/experience-builder'
-import { createClient } from 'contentful'
 
 // definition can be seen at the top of this file
 import { MyButton } from './components/MyButton';
 
-const client = createClient({
-  space: process.env.CTFL_SPACE_ID,
-  environment: process.env.CTFL_ENV_ID,
-  host: process.env.CTFL_API_HOST // Supported values: 'preview.contentful.com' or 'cdn.contentful.com',
-  accessToken: process.env.CTFL_TOKEN, // needs to be preview token if host = 'preview.contentful.com' and delivery token if 'cdn.contentful.com'
-});
-
-// 1. Define components outside of React (or within React - see 2.5)
+// 1. Define components outside of React
 defineComponents([
   {
     component: MyButton, // definition can be seen at the top of this file
@@ -472,12 +518,13 @@ defineComponents([
   },
 ])
 
-const ExperienceBuilderPage = ({ pageContext }) => {
-  const router = useRouter();
-  // 2. Configure the sdk
-  const { settings, experience, defineComponents } = useFetchExperience({
-    client, // preview or delivery client
-    experienceTypeId: pageContext.expereinceTypeId, // id of the experience type (content type)
+const ExperiencePage = ({ pageContext }) => {
+  // 2. Create experience from page context data
+  const { settings, experience, defineComponents } = createExperience({
+    experienceEntry: pageContext.experienceEntry,
+    referencedEntries: pageContext.referencedEntries,
+    referencedAssets: pageContext.referencedAssets,
+    locale: pageContext.locale,
     /**
      * Supported values 'preview' or 'delivery'
      * 'preview' mode will fetch and render unpublished data from Contentful's preview api. Automatically supports canvas interactions if opened on canvas from Contentful's web app
@@ -485,24 +532,15 @@ const ExperienceBuilderPage = ({ pageContext }) => {
      *
      * you have the flexibility to define your own logic to determine the mode in which you want to run your website (for example: depending on the query parameter / hardcoded for a specific deployed instance of the website / env variable)
      */
-    mode: 'preview'
+    mode: pageContext.expMode
   })
-
-  // 2.5 Define components via useEffect (or outside of React flow - see 1.)
-  useEffect(() => {
-    
-  }, []);
 
   // 3. Render your experience
   return (
     <ExperienceRoot
       experience={experience}
       // The locale that will appear on the website first
-      // You could nicely tie it to the useParam() from router or internal state or locale manager
-      // this value - en-US here is provided as an example reference
       locale={pageContext.locale}
-      // slug of the entry. Will be used for fetching it using the client
-      slug={pageContext.slug}
     />
   );
 }
