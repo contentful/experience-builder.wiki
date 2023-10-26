@@ -112,7 +112,7 @@ const App = () => {
 export default App
 ```
 
-## Next.js website
+## Next.js Client Side Rendering
 
 SSR data pre-fetching is currently not possible. Stay tuned.
 
