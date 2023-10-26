@@ -113,7 +113,7 @@ const Home = () => {
 }
 ```
 
-## Client Side Rendering (manually, using provided fetchers)
+## Client Side Rendering (manually OR using provided fetchers)
 
 The following example does not use the provided hook and instead uses provided fetchers. You may find this approach more flexible, if let's say given `fetchBySlug` and `fetchById` functions, provided by `useFetchExperience` hook do not provide the necessary fetching flexibility, which is required by the logic of your web application.
 
@@ -223,16 +223,222 @@ const Home = () => {
 
 ## Server side rendering (Next.js)
 
+The following example shows the setup for server side rendering approach, powered by Next.js
 
+```tsx
+import { createClient } from 'contentful'
+import { createExperience, fetchers, ExperienceRoot } from '@contentful/experience-builder';
+import { GetServerSidePropsContext, InferGetServerSidePropsType } from 'next';
+
+const client = createClient({
+  space: process.env.CTFL_SPACE_ID,
+  environment: process.env.CTFL_ENV_ID,
+  host: process.env.CTFL_API_HOST // Supported values: 'preview.contentful.com' or 'cdn.contentful.com',
+  accessToken: process.env.CTFL_TOKEN, // needs to be preview token if host = 'preview.contentful.com' and delivery token if 'cdn.contentful.com'
+});
+
+export const getServerSideProps = async ({
+  params,
+  locale,
+}: GetServerSidePropsContext) => {
+  const currentLocale = (locale || params?.locale) as string;
+  const slug = params?.slug as string; // slug in this example, but devs can choose their own way
+
+  try {
+     const experienceEntry = await fetchers.fetchExperienceEntry({
+       client,
+       experienceTypeId,
+       locale: currentLocale,
+       identifier: {
+         slug,
+       },
+     });
+
+     if (!experienceEntry) {
+       // handle 404 case
+     }
+
+     const { entries, assets } = await fetchers.fetchReferencedEntities({
+       client,
+       experienceEntry,
+       locale: currentLocale,
+     });
+
+     return {
+       props: {
+         experienceEntry,
+         referencedAssets: assets,
+         referencedEntries: entries,
+         slug,
+         locale: currentLocale,
+       },
+     };
+  } catch (e) {
+    // handle error
+  }
+};
+
+function SlugPage({
+  experienceEntry,
+  referencedAssets,
+  referencedEntries,
+  slug,
+  locale,
+}: InferGetServerSidePropsType<typeof getServerSideProps>) {
+
+  const experience = createExperience({
+    experienceEntry,
+    referencedAssets,
+    referencedEntries,
+    locale,
+    mode: mode as ExternalSDKMode,
+  });
+
+  if (!slug || !experienceEntry) {
+    return <p>404 Page not found</p>;
+  }
+
+  return (
+    <main style={{ width: '100%' }}>
+      <ExperienceRoot experience={experience} locale={locale} />
+    </main>
+  );
+}
+
+export default SlugPage;
+```
+
+## Server Side Generation (Next.js)
+
+The following example shows the setup for server side rendering approach, powered by Next.js
+
+```tsx
+export const getStaticProps = async ({
+  params,
+  locale,
+}: GetServerSidePropsContext) => {
+  const currentLocale = (locale || params?.locale) as string;
+  const slug = params?.slug as string;
+  try {
+     const experienceEntry = await fetchers.fetchExperienceEntry({
+       client,
+       experienceTypeId,
+       locale: currentLocale,
+       identifier: {
+         slug,
+       },
+     });
+
+     if (!experienceEntry) {
+       // handle 404 case
+     }
+
+     const { entries, assets } = await fetchers.fetchReferencedEntities({
+       client,
+       experienceEntry,
+       locale: currentLocale,
+     });
+
+     return {
+       props: {
+         experienceEntry,
+         referencedAssets: assets,
+         referencedEntries: entries,
+         slug,
+         locale: currentLocale,
+       },
+     };
+ } catch (e) {
+    // handle error
+ }
+};
+
+export const getStaticPaths = async () => {
+  const experienceEntries = await client.getEntries({
+    content_type: experienceTypeId,
+  });
+
+  const locales = await client.getLocales()
+
+  const paths = [];
+
+  for (const locale of locales.items) {
+    for (const experienceEntry of experienceEntries.items) {
+      paths.push({ params: {
+        id: experienceEntry.sys.id,
+        slug: experienceEntry.fields.slug,
+        locale: locale.code,
+      }})
+    }
+  }
+
+  return { paths, fallback: false };
+}
+
+function SlugPage({
+  experienceEntry,
+  referencedAssets,
+  referencedEntries,
+  slug,
+  locale,
+}: InferGetServerSidePropsType<typeof getStaticProps>) {
+
+  const experience = createExperience({
+    experienceEntry,
+    referencedAssets,
+    referencedEntries,
+    locale,
+    mode: mode as ExternalSDKMode,
+  });
+
+  if (!slug || typeof slug !== 'string') {
+    return <p>404 Page not found</p>;
+  }
+
+  return (
+    <main style={{ width: '100%' }}>
+      <ExperienceRoot experience={experience} locale={locale} />
+    </main>
+  );
+}
+```
 
 ## Gatsby website
 
-SSR data pre-fetching is currently not possible. Stay tuned.
+The following example shows the SSG support for rendering gatsby pages
+```ts
+// gatsby-node.js
+
+exports.createPages = async ({ graphql, actions, reporter }) => {
+   const { createPage } = actions;
+
+   // assuming that your experience type id is "experience"
+   const response = await graphql(`
+      allContentfulExperience {
+         nodes {
+            contentful_id
+            slug
+            title
+            node_locale
+            sys {
+               contentType {
+                  sys {
+                     id
+                  }
+               }
+            }
+         }
+      }
+   `);
+
+   const { nodes } = response.data.allContentfulExperience;
+};
+```
 
 ```tsx
 import React, { useEffect, useMemo } from 'react'
 import {
-  useExperienceBuilder,
+  createExperience,
   ExperienceRoot,
   defineComponents
 } from '@contentful/experience-builder'
@@ -269,7 +475,7 @@ defineComponents([
 const ExperienceBuilderPage = ({ pageContext }) => {
   const router = useRouter();
   // 2. Configure the sdk
-  const { settings, experience, defineComponents } = useExperienceBuilder({
+  const { settings, experience, defineComponents } = useFetchExperience({
     client, // preview or delivery client
     experienceTypeId: pageContext.expereinceTypeId, // id of the experience type (content type)
     /**
@@ -284,23 +490,8 @@ const ExperienceBuilderPage = ({ pageContext }) => {
 
   // 2.5 Define components via useEffect (or outside of React flow - see 1.)
   useEffect(() => {
-    defineComponents([
-      {
-        component: MyButton, // definition can be seen at the top of this file
-        definition: {
-          id: 'my-button',
-          name: 'MyButton',
-          variables: {
-            buttonTitle: { type: 'Text', defaultValue: 'Click me' },
-            buttonUrl: {
-              type: 'Text',
-              defaultValue: 'https://www.contentful.com/',
-            },
-          },
-        },
-      },
-    ])
-  }, [defineComponents]);
+    
+  }, []);
 
   // 3. Render your experience
   return (
