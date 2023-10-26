@@ -142,7 +142,7 @@ import { MyButton } from './components/MyButton';
 const client = createClient({
   space: process.env.CTFL_SPACE_ID,
   environment: process.env.CTFL_ENV_ID,
-  host: process.env.CTFL_API_HOST // Supported values: 'preview.contentful.com' or 'cdn.contentful.com',
+  host: process.env.CTFL_API_HOST, // Supported values: 'preview.contentful.com' or 'cdn.contentful.com',
   accessToken: process.env.CTFL_TOKEN, // needs to be preview token if host = 'preview.contentful.com' and delivery token if 'cdn.contentful.com'
 });
 
@@ -242,7 +242,7 @@ import { GetServerSidePropsContext, InferGetServerSidePropsType } from 'next';
 const client = createClient({
   space: process.env.CTFL_SPACE_ID,
   environment: process.env.CTFL_ENV_ID,
-  host: process.env.CTFL_API_HOST // Supported values: 'preview.contentful.com' or 'cdn.contentful.com',
+  host: process.env.CTFL_API_HOST, // Supported values: 'preview.contentful.com' or 'cdn.contentful.com',
   accessToken: process.env.CTFL_TOKEN, // needs to be preview token if host = 'preview.contentful.com' and delivery token if 'cdn.contentful.com'
 });
 
