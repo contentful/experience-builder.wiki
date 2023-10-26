@@ -101,6 +101,10 @@ const Home = () => {
      }
   }, [experience, slug, experienceTypeId, locale, fetchBySlug]);
 
+  if (!experience) {
+    return null;
+  }
+
   return (
     <ExperienceRoot
       experience={experience}
@@ -208,6 +212,11 @@ const Home = () => {
         isFirstAttempt.current = true;
      }
   }, [slug, experienceTypeId, mode, locale, client]);
+
+  if (!experience) {
+    return null;
+  }
+
 
   return (
     <ExperienceRoot
@@ -391,7 +400,7 @@ function SlugPage({
     mode: mode as ExternalSDKMode,
   });
 
-  if (!slug || typeof slug !== 'string') {
+  if (!slug || !experienceEntry) {
     return <p>404 Page not found</p>;
   }
 
