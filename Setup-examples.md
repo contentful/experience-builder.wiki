@@ -488,8 +488,8 @@ exports.createPages = async ({ graphql, actions, reporter }) => {
             title,
             expMode: mode,
             experienceEntry,
-            referencedEntries,
-            referencedAssets,
+            referencedEntries: entries,
+            referencedAssets: assets,
             locale: localeCode
          }
       });
