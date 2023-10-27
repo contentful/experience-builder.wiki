@@ -42,11 +42,11 @@ Below you can see an example of the page file rendering an editable section whic
 ```tsx
 // pages/[locale]/[slug].tsx
 
-import React from 'react'
+import React, { useRef, useEffect } from 'react'
 import { useRouter } from 'next/router'
 
 import {
-  useExperienceBuilder,
+  useFetchExperience,
   ExperienceRoot,
   defineComponents
 } from '@contentful/experience-builder'
@@ -67,22 +67,41 @@ const client = createClient({
   accessToken: process.env.CTFL_TOKEN
 });
 
+// example of the experience type id
+const experienceTypeId = 'article';
+
 const Home = () => {
   const router = useRouter();
+  const hasFetched = useRef(false);
+
+  const { slug, locale } = router;
 
   // configure the sdk
-  const { settings, experience, defineComponents } = useExperienceBuilder({
-    client,
-    // id of the experience type (content type)
-    experienceTypeId: process.env.CTFL_EXPERIENCE_TYPE_ID,
-    mode: 'preview'
-  })
+  const { fetchBySlug, fetchById, experience, isFetching } = useFetchExperience({ client, mode: 'preview' })
+
+  useEffect(() => {
+    const asyncFetch = async () => {
+       try {
+          const experience = await fetchBySlug({ slug, locale, experienceTypeId });
+       } catch (e) {
+         // handle error
+       }
+    };
+
+    if (!hasFetched.current) {
+      asyncFetch();
+      hasFetched.current = true;
+    }
+  }, [slug, locale]);
+
+  if (!experience) {
+    return null;
+  }
 
   return (
     <ExperienceRoot
       experience={experience}
-      locale={router.locale}
-      slug={router.slug}
+      locale={locale}
     />
   );
 }
