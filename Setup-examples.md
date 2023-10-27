@@ -63,6 +63,9 @@ defineComponents([
   },
 ])
 
+// Example of the experience type id
+const experienceTypeId = 'article';
+
 const Home = () => {
   const router = useRouter();
   const isFirstAttempt = useRef(false);
@@ -173,6 +176,9 @@ defineComponents([
   },
 ])
 
+// example experience type id
+const experienceTypeId = 'article';
+
 const Home = () => {
   const router = useRouter();
   const isFirstAttempt = useRef(false);
@@ -245,6 +251,9 @@ const client = createClient({
   host: process.env.CTFL_API_HOST, // Supported values: 'preview.contentful.com' or 'cdn.contentful.com',
   accessToken: process.env.CTFL_TOKEN, // needs to be preview token if host = 'preview.contentful.com' and delivery token if 'cdn.contentful.com'
 });
+
+// example experience type id
+const experienceTypeId = 'article';
 
 export const getServerSideProps = async ({
   params,
@@ -322,6 +331,9 @@ export default SlugPage;
 The following example shows the setup for server side rendering approach, powered by Next.js
 
 ```tsx
+// example experience type id
+const experienceTypeId = 'article';
+
 export const getStaticProps = async ({
   params,
   locale,
