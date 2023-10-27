@@ -38,6 +38,8 @@ const App = () => {
 
 After `2.6.0`
 
+If we would describe the main change in one sentence - starting from 2.6.0 we expect all the data to be fetched outside of `<ExperienceRoot />`
+
 ```tsx
 import { useFetchExperience, ExperienceRoot, defineComponents } from '@contentful/experience-builder'
 import { createClient } from 'contentful';
