@@ -2,11 +2,11 @@
 
 Starting from version `2.6.0` of our sdk, we expect the experience to be fetched outside of `<ExperienceRoot />`.
 
-## Deprecations
+### Deprecations
 * `useExperienceBuilder`
 * `slug` prop of `<ExperienceRoot />` is optional and marked as deprecated
 
-## Migration
+### Migration
 
 Before `2.6.0`
 
