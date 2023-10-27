@@ -17,7 +17,7 @@ import { createClient } from 'contentful';
 const client = createClient({...});
 
 const App = () => {
-  const { experience } = useExperienceBuilder({
+  const { experience, defineComponents } = useExperienceBuilder({
      client,
      mode: 'preview',
      experienceTypeId: 'article'
@@ -25,6 +25,10 @@ const App = () => {
 
   const locale = router.locale;
   const slug = router.slug;
+
+  useEffect(() => {
+    defineComponents([ { component: MyButton, definition: {...} }])
+  }, []);
 
   return (
      <ExperienceRoot experience={experience} slug={slug} locale={locale} />
@@ -35,10 +39,14 @@ const App = () => {
 After `2.6.0`
 
 ```tsx
-import { useFetchExperience, ExperienceRoot } from '@contentful/experience-builder'
+import { useFetchExperience, ExperienceRoot, defineComponents } from '@contentful/experience-builder'
 import { createClient } from 'contentful';
 
 const client = createClient({...});
+
+defineComponents([
+  { component: MyButton, definition: {...} }
+]);
 
 const App = () => {
   const hasFetched = useRef(false);
