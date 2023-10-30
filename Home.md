@@ -83,6 +83,10 @@ const Home = () => {
     const asyncFetch = async () => {
        try {
           const experience = await fetchBySlug({ slug, locale, experienceTypeId });
+
+          if (!experience) {
+             // handle 404 case
+          }
        } catch (e) {
          // handle error
        }
