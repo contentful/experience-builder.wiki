@@ -242,7 +242,7 @@ The following example shows the setup for server side rendering approach, powere
 
 ```tsx
 import { createClient } from 'contentful'
-import { createExperience, fetchers, ExperienceRoot } from '@contentful/experience-builder';
+import { createExperience, fetchers, ExperienceRoot, defineComponents } from '@contentful/experience-builder';
 import { GetServerSidePropsContext, InferGetServerSidePropsType } from 'next';
 
 const client = createClient({
@@ -251,6 +251,24 @@ const client = createClient({
   host: process.env.CTFL_API_HOST, // Supported values: 'preview.contentful.com' or 'cdn.contentful.com',
   accessToken: process.env.CTFL_TOKEN, // needs to be preview token if host = 'preview.contentful.com' and delivery token if 'cdn.contentful.com'
 });
+
+// registering components
+defineComponents([
+  {
+    component: MyButton, // definition can be seen at the top of this file
+    definition: {
+      id: 'my-button',
+      name: 'MyButton',
+      variables: {
+        buttonTitle: { type: 'Text', defaultValue: 'Click me' },
+        buttonUrl: {
+          type: 'Text',
+          defaultValue: 'https://www.contentful.com/',
+        },
+      },
+    },
+  },
+])
 
 // example experience type id
 const experienceTypeId = 'article';
@@ -331,6 +349,38 @@ export default SlugPage;
 The following example shows the setup for server side rendering approach, powered by Next.js
 
 ```tsx
+import { createClient } from 'contentful';
+import {
+   defineComponents,
+   ExperienceRoot,
+   fetchers,
+   createExperience
+} from '@contentful/experience-builder';
+
+const client = createClient({
+  space: process.env.CTFL_SPACE_ID,
+  environment: process.env.CTFL_ENV_ID,
+  host: process.env.CTFL_API_HOST, // Supported values: 'preview.contentful.com' or 'cdn.contentful.com',
+  accessToken: process.env.CTFL_TOKEN, // needs to be preview token if host = 'preview.contentful.com' and delivery token if 'cdn.contentful.com'
+});
+
+defineComponents([
+  {
+    component: MyButton, // definition can be seen at the top of this file
+    definition: {
+      id: 'my-button',
+      name: 'MyButton',
+      variables: {
+        buttonTitle: { type: 'Text', defaultValue: 'Click me' },
+        buttonUrl: {
+          type: 'Text',
+          defaultValue: 'https://www.contentful.com/',
+        },
+      },
+    },
+  },
+])
+
 // example experience type id
 const experienceTypeId = 'article';
 
