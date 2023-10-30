@@ -494,7 +494,7 @@ exports.createPages = async ({ graphql, actions, reporter }) => {
       });
 
       createPage({
-         path: `/experience/${slug},
+         path: `/experience/${slug}`,
          component: path.resolve('src/templates/experiencePage.js'),
          context: {
             title,
