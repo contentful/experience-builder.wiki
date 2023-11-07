@@ -26,6 +26,8 @@ yarn add @contentful/experience-builder
 
 The configuration consists of the following steps:
 * Import and configuration of the sdk
+* Enabling pre-built components
+* Using Storybook
 * Writing component definitions
 * Registering components
 
@@ -112,6 +114,12 @@ const Home = () => {
 ```
 
 We have defined the editable portion of our page (in this example it is the entire page).
+
+## Enabling pre-build components
+If you would like to enable a basic set of atomic components in your application, you can follow [this guide](https://github.com/contentful/experience-builder-toolkit/tree/development/packages/components)
+
+## Using Storybook
+If your team uses Storybook, you can follow [this guide](https://github.com/contentful/experience-builder-toolkit/tree/development/packages/storybook-addon) to enable our Experience Builder Storybook plugin.
 
 ## Registering components
 
