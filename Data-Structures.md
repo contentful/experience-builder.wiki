@@ -16,8 +16,9 @@ In case additional fields are needed, such experience type can be extended with 
 
 Each of the mandatory fields, described above is annotated.
 
-```
-"metadata": {
+```json
+{
+  "metadata": {
     "annotations": {
       "ContentTypeField": {
         "dataSource": [
@@ -33,7 +34,8 @@ Each of the mandatory fields, described above is annotated.
           }
         ],
       }
-   }
+    }
+  }
 }
 ```
 
