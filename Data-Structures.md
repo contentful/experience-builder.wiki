@@ -11,9 +11,33 @@ It consists of (but not limited to) the following mandatory fields:
 | componentTree | Object | A JSON which defines the hierarchy of components on the canvas together with data subjective to each of such components |
 | dataSource | Object   | A JSON object, where a key is a string identifier and the value is the Link to the entity (Entry or Asset). A storage of entities, which become sources of data for the components on canvas |
 | unboundValues | Object | A JSON object, where a key is a string identifier and the value is the one-off value of a primitive type (string, number, boolean) |
-| 
 
 In case additional fields are needed, such experience type can be extended with them and the Experience builder will render controls for data input.
+
+Each of the mandatory fields, described above is annotated.
+
+```
+"metadata": {
+    "annotations": {
+      "ContentTypeField": {
+        "dataSource": [
+          {
+            "sys": {
+              "id": "Contentful:ExperienceBuilderField",
+              "type": "Link",
+              "linkType": "Annotation"
+            },
+            "parameters": {
+              "purpose": "dataSource"
+            }
+          }
+        ],
+      }
+   }
+}
+```
+
+Below you can see the full JSON example of the Experience Type.
 
 ```json
 {
