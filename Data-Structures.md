@@ -224,11 +224,15 @@ Below you can see the full JSON example of the Experience Type.
 
 # Preview Configuration
 
+<img align="right" width="297" alt="Screenshot 2023-11-09 at 15 50 27" src="https://github.com/contentful/experience-builder/assets/4171202/18eea2c1-2c9a-4f9f-937b-92dc86ba8b74">
+
 Experience Builder has to know a URL of the server, which hosts the web app, in order to render it on canvas in the `iframe`.
 
 Such URL must be configured via the `Preview Configuration` and must apply to the `Experience Type`.
 
-You can see an example of the preview configuration for `Experience Type` with id `experienceType`
+To see existing preview configurations, refer to the "Content preview" menu of the "Settings" in our web app or make a CMA request.
+
+Below is an example of the preview configuration for `Experience Type` with id `experienceType`
 
 ```json
 {
