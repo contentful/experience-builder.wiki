@@ -1,4 +1,20 @@
 # Experience Type
+
+Experience type is a annotated content type, which defines the data structure for Experience Builder.
+
+It consists of (but not limited to) the following mandatory fields:
+
+| Field ID | Field Type | Description |
+| -------- | ---------- | ----------- |
+| title    | Symbol     | Holds the title of the experience |
+| slug     | Symbol     | A slug is the part of a URL that identifies a particular page on a website in an easy-to-read form |
+| componentTree | Object | A JSON which defines the hierarchy of components on the canvas together with data subjective to each of such components |
+| dataSource | Object   | A JSON object, where a key is a string identifier and the value is the Link to the entity (Entry or Asset). A storage of entities, which become sources of data for the components on canvas |
+| unboundValues | Object | A JSON object, where a key is a string identifier and the value is the one-off value of a primitive type (string, number, boolean) |
+| 
+
+In case additional fields are needed, such experience type can be extended with them and the Experience builder will render controls for data input.
+
 ```json
 {
   "sys": {
@@ -109,37 +125,6 @@
       "validations": [],
       "disabled": false,
       "omitted": false
-    },
-    {
-      "id": "componentSettings",
-      "apiName": "componentSettings",
-      "name": "Component Settings",
-      "type": "Object",
-      "localized": false,
-      "required": false,
-      "validations": [],
-      "disabled": false,
-      "omitted": false
-    },
-    {
-      "id": "usedComponents",
-      "apiName": "usedComponents",
-      "name": "Used Components",
-      "type": "Array",
-      "localized": false,
-      "required": false,
-      "validations": [],
-      "disabled": false,
-      "omitted": false,
-      "items": {
-        "type": "Link",
-        "validations": [
-          {
-            "linkContentType": ["experienceType"]
-          }
-        ],
-        "linkType": "Entry"
-      }
     }
   ],
   "metadata": {
