@@ -221,3 +221,40 @@ Below you can see the full JSON example of the Experience Type.
   }
 }
 ```
+
+# Preview Configuration
+
+Experience Builder has to know a URL of the server, which hosts the web app, in order to render it on canvas in the `iframe`.
+
+Such URL must be configured via the `Preview Configuration` and must apply to the `Experience Type`.
+
+You can see an example of the preview configuration for `Experience Type` with id `experienceType`
+
+```json
+{
+  "name": "[20231109T150803+01:00] Preview for experience 'Experience Type'",
+  "description": "This preview is required for the Experience Builder to work.",
+  "sys": {
+    "type": "PreviewEnvironment",
+    "id": "2vbebyUO11HofzzXC0JHyS",
+    "version": 0,
+    "space": {
+      "sys": {
+        "type": "Link",
+        "linkType": "Space",
+        "id": "kvosm7xpiri7"
+      }
+    },
+    "createdAt": "2023-11-09T14:08:03Z",
+    "updatedAt": "2023-11-09T14:08:03Z"
+  },
+  "configurations": [
+    {
+      "url": "http://localhost:8080/{locale}/{entry.fields.slug}",
+      "contentType": "experienceType",
+      "enabled": true,
+      "example": false
+    }
+  ]
+}
+```
