@@ -115,7 +115,7 @@ const Home = () => {
 
 We have defined the editable portion of our page (in this example it is the entire page).
 
-## Enabling pre-build components
+## Enabling pre-built components
 If you would like to enable a basic set of atomic components in your application, you can follow [this guide](https://github.com/contentful/experience-builder-toolkit/tree/development/packages/components)
 
 ## Using Storybook
