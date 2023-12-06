@@ -31,7 +31,7 @@ category  |  false  |  string  |  undefined  |  <img src="https://github.com/con
 children  |  false  |  boolean  |  false  |  Indicates whether such component supports nesting. If `true` - such component can be used as a container and other components can be nested within as `children` elements
 thumbnailUrl  |  false  |  boolean  |  undefined  |  <img src="https://github.com/contentful/experience-builder/assets/4171202/8476b90f-4877-484d-8aa1-79ed33919262" alt="Registered component card with thumbnail image on it" align="right" /> The image provided will be rendered within the registered component card in the experience builder
 variables  |  true  |  object  |  undefined  |  Key-value pair, where key is the prop name (defined by component implementation) and value is [the variable definition](https://github.com/contentful/experience-builder/wiki/Component-Definition-schema#variable-definition)
-builtInStyles  |  false  |  Array<string>  |  [`cfMargin`]  |  For each value provided, experience builder UI will render a dedicated control, which for selecting a respective style value. Such style value will then be provided into the registered component as `className` prop. Possible values: [`cfHorizontalAlignment`, `cfVerticalAlignment`, `cfMargin`, `cfPadding`, `cfBackgroundColor`, `cfWidth`, `cfMaxWidth`, `cfHeight`, `cfFlexDirection`, `cfFlexWrap`, `cfBorder`, `cfGap`, `cfBackgroundImageUrl`, `cfBackgroundImageScaling`, `cfBackgroundImageAlignment`]. Please [check below](https://github.com/contentful/experience-builder/wiki/Component-Definition-schema#using-built-in-styles) for an example
+builtInStyles  |  false  |  Array<string>  |  [`cfMargin`]  |  For each value provided, experience builder UI will render a dedicated control, which for selecting a respective style value. Such style value will then be provided into the registered component as `className` prop. <br> Possible values: [`cfHorizontalAlignment`, `cfVerticalAlignment`, `cfMargin`, `cfPadding`, `cfBackgroundColor`, `cfWidth`, `cfMaxWidth`, `cfHeight`, `cfFlexDirection`, `cfFlexWrap`, `cfBorder`, `cfGap`, `cfBackgroundImageUrl`, `cfBackgroundImageScaling`, `cfBackgroundImageAlignment`]. <br> Please [check below](https://github.com/contentful/experience-builder/wiki/Component-Definition-schema#using-built-in-styles) for an example
 
 ### Variable Definition
 
@@ -123,7 +123,7 @@ Such variables are rendered in a specific tab - Design tab.
 ### Using built in styles
 You can enable the built in style widgets that are out of the box supported in sections and containers for your imported components. 
 
-```tsx
+```ts
 import type { ComponentDefinition } from '@contentful/experience-builder';
 
 export const subheadingComponentDefinition: ComponentDefinition = {
@@ -133,7 +133,7 @@ export const subheadingComponentDefinition: ComponentDefinition = {
   variables: {
      // other configuration
   }
-}
+};
 ```
 
 By including the builtInStyles  attribute in the definition like above we have enabled the following built in styles:
@@ -149,3 +149,32 @@ These options will now appear in the Design tab when we select a Subheading comp
 * `Margin` widget is by default enabled for all components. You can set `builtInStyles` to `[]` in order to disable it.
 * The component needs to accept `className` property for this feature to work. In other cases changes in the Design tab will have no effect on the component.
 
+### Modifying the default value for built in styles
+Default values can be specified when using built in styles in the component definition.
+
+To use a built in style with a custom default value:
+1. Remove the built in style's prop name from the `builtInStyles` array (otherwise the custom default value is ignored)
+2. Add the built in style to the `variables` object as a key-value pair, where key is the style prop name and value is the full [variable definition](#variable-definition) which includes your new `defaultValue`
+
+The following example demonstrates a component definition that uses the built in styles for margin and padding. The margin widget will be enabled with the standard default value, while the padding widget is enabled with a custom default value of `'0 10px 0 10px'`:
+```ts
+import type { ComponentDefinition } from '@contentful/experience-builder';
+
+const exampleComponentDefinition: ComponentDefinition = {
+   id: 'example',
+   name: 'Example',
+
+   // Enable the margin widget with its standard default value
+   builtInStyles: ['cfMargin'],
+
+   // Enable the padding widget with a custom default value
+   variables: {
+      cfPadding: {
+         displayName: 'Padding',
+         type: 'Text',
+         group: 'style',
+         defaultValue: '0 10px 0 10px'
+      }
+   }
+};
+```
