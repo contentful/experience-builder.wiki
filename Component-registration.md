@@ -1,4 +1,4 @@
-## Component requirements
+## Component Requirements
 
 In order to fully support experience builder, your registered components must match the following requirements:
 * Handle `className` property, to enable experience builder to apply styles to the instance of a registered component
@@ -18,7 +18,7 @@ type AnchorProps = {
   rel?: string;
   target?: string;
   chilren: ReactNode
-}
+};
 
 export const Anchor = ({ href, rel, target = '_self', children, ...expBuilderProps }: AnchorProps) => {
   return (
@@ -48,7 +48,7 @@ We believe that it would be safer and more reliable to register all components f
 In order to apply it, import the `defineComponents` directly from our side sdk
 
 ```ts
-import { defineComponents } from '@contentful/experience-builder'
+import { defineComponents } from '@contentful/experience-builder';
 
 import { Component1, Component2 } from '/components';
 import { component1Definition, component2Definition } from '/componentDefinitions';
@@ -62,7 +62,7 @@ defineComponents([
     component: Component2,
     definition: component2Definition
   }
-])
+]);
 ```
 
 This approach should fit better in case you render your pages on the server side, or in case you wanted to create one file with all the component registrations that you import once.
@@ -74,8 +74,8 @@ This approach should fit better in case you render your pages on the server side
 You can also get `defineComponents` function returned from the `useExperienceBuilder` hook.
 
 ```tsx
-import { useEffect } from 'react'
-import { useExperienceBuilder } from '@contentful/experience-builder'
+import { useEffect } from 'react';
+import { useExperienceBuilder } from '@contentful/experience-builder';
 
 import { Component1, Component2 } from '/components';
 import { component1Definition, component2Definition } from '/componentDefinitions';
@@ -84,16 +84,16 @@ const MyPage = () => {
    const { defineComponents } = useExperienceBuilder(config);
  
    useEffect(() => {
-    defineComponents([
-      {
-        component: Component1,
-        definition: component1Definition
-      },
-      {
-        component: Component2,
-        definition: component2Definition
-      }
-    ]);
+     defineComponents([
+       {
+         component: Component1,
+         definition: component1Definition
+       },
+       {
+         component: Component2,
+         definition: component2Definition
+       }
+     ]);
    }, [defineComponents]);  
 }
 ```
@@ -102,3 +102,46 @@ As you can see, the function is identical and is used the same way, however you 
 
 It can become useful in case for some reason you prefer to not register some components from the start and instead register them later dynamically.
 
+## Component Wrapper
+
+Components that are registered will be encapsulated within a `<div>` element, serving as a wrapping container for the component.
+
+All the styles generated from Experience Builder will be applied to the wrapping container instead of the component itself. This will make it so the additional styles don't interfere with your component's styles.
+
+### Disabling the wrapping container
+
+The wrapping container can be disabled by setting the `wrapComponent` option to `false` in the component registration.
+
+```ts
+import { defineComponents } from '@contentful/experience-builder';
+
+import { Component } from '/components';
+import { componentDefinition } from '/componentDefinitions';
+ 
+defineComponents([
+  {
+    component: Component,
+    definition: componentDefinition,
+    options: { wrapComponent: false }
+  }
+]);
+```
+
+### Changing the wrapping container tag
+
+The wrapping container tag can be changed by setting the `wrapContainerTag` option in the component registration.
+
+```ts
+import { defineComponents } from '@contentful/experience-builder';
+
+import { Component } from '/components';
+import { componentDefinition } from '/componentDefinitions';
+ 
+defineComponents([
+  {
+    component: Component,
+    definition: componentDefinition,
+    options: { wrapContainerTag: 'span' }
+  }
+]);
+```
