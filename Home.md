@@ -235,14 +235,14 @@ export const Image = ({
 ## Registering Design Tokens (Coming soon)
 
 In order to define your design tokens import the `defineDesignTokens` hook.
-```
+```ts
 import { defineDesignTokens } from '@contentful/experience-builder'
 ```
 
 There are several key terms that are specifically tied to the Design sidebar in Experience Builder, namely `spacing`, `sizing`, `colors`, and `borders`. You are also free to define your own custom key-value pairings however you like, just keep in mind that the key terms listed are specifically reserved to affect the Design sidebar.
 
 Here's a quick example of a DesignTokenDefinition.
-```
+```ts
 const DesignTokensDefinition = {
   spacing: { XS: '4px', S: '16px', M: '32px', L: '64px', XL: '128px' },
   sizing: { XS: '16px', S: '100px', M: '300px', L: '600px', XL: '1024px' },
@@ -295,8 +295,8 @@ Notice that for `spacing`, `sizing`, and `colors` that it's just a simple key-va
 ------------------------------------------------------------------
 
 **border**
-```
-[key: string]:{
+```ts
+[key: string]: {
   width: string,
   style: 'outside' | 'inside'
   color: string
