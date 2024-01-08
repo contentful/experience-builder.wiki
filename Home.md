@@ -291,16 +291,13 @@ Notice that for `spacing`, `sizing`, and `colors` that it's just a simple key-va
 ![Screenshot 2024-01-08 at 2 12 57 PM](https://github.com/contentful/experience-builder/assets/124832189/657e0de9-197b-4adc-a00e-6d6609976c11)
 ------------------------------------------------------------------
 
-`background` - ```[key: string]:[value: string]```
-
-`key`: Any valid string.
-
-`value`: Should be any valid color value like hexcode, RGBA, RGB, and named colors. Note that CSS variables are not officially supported for this field. Affects the Background Section of the Design Sidebar.
-
+**background** - ```[key: string]:[value: string]```\
+`key`: Any valid string.\
+`value`: Should be any valid color value like hexcode, RGBA, RGB, and named colors. Note that CSS variables are not officially supported for this field. Affects the Background Section of the Design Sidebar.\
 ![Screenshot 2024-01-08 at 2 13 35 PM](https://github.com/contentful/experience-builder/assets/124832189/ad6cb931-3f18-4aee-8611-c673438a5557)
 ------------------------------------------------------------------
 
-**border** - 
+**border**
 ```
 [key: string]:{
   width: string,
@@ -309,11 +306,10 @@ Notice that for `spacing`, `sizing`, and `colors` that it's just a simple key-va
 }
 ```
 
-`key*`: Any valid string.
+`key`: Any valid string.\
 `width`: Any valid css value for margin and padding (px, %, em, or rem is supported).\
 `style`: Must be one of 'outside' or 'inside'.\
-`color`: Any valid color value like hexcode, RGBA, RGB, and named colors. Note that CSS variables are not officially supported for this field.
-
+`color`: Any valid color value like hexcode, RGBA, RGB, and named colors. Note that CSS variables are not officially supported for this field.\
 ![Screenshot 2024-01-08 at 2 18 22 PM](https://github.com/contentful/experience-builder/assets/124832189/74148d13-8d34-4be0-9eaf-4c0b1310e3e9)
 ------------------------------------------------------------------
 
