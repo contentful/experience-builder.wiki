@@ -273,16 +273,16 @@ Notice that for `spacing`, `sizing`, and `colors` that it's just a simple key-va
 
 ## Design Token Documentation
 
-**spacing** - ```[key: string]:[value: string]``` - Affects the **Layout** section of the Design Sidebar for both Margin and Direction sections.\
+**spacing** - ```[key: string]:[value: string]``` - Affects the **Layout** section of the Design sidebar for both Margin and Direction sections.\
 `key`: Any valid string.\
 `value`: Should be any valid css value for margin and padding (px, %, em, or rem is supported).
 
 ![Screenshot 2024-01-08 at 1 59 58 PM](https://github.com/contentful/experience-builder/assets/124832189/f31b2ad6-9e76-4722-91da-2f1718b9a3a4)
 ------------------------------------------------------------------
 
-**sizing** - ```[key: string]:[value: string]``` - Affects the **Size** section of the Design Sidebar for both Height and Width when the fixed option is selected.\
+**sizing** - ```[key: string]:[value: string]``` - Affects the **Size** section of the Design sidebar for both Height and Width when the fixed option is selected.\
 `key`: Any valid string.\
-`value`: Should be any valid css value for margin and padding (px, %, em, or rem is supported).
+`value`: Should be any valid css value for height and width (px, %, em, or rem is supported).
 
 ![Screenshot 2024-01-08 at 2 12 57 PM](https://github.com/contentful/experience-builder/assets/124832189/657e0de9-197b-4adc-a00e-6d6609976c11)
 ------------------------------------------------------------------
