@@ -273,7 +273,7 @@ Notice that for `spacing`, `sizing`, and `colors` that it's just a simple key-va
 
 **Design Token Documentation**
 
-`spacing`: ```[key: string]:[value: string]```
+`spacing` - ```[key: string]:[value: string]```
 
 key: Any valid string.
 value: Should be any valid css value for margin and padding (px, %, em, or rem is supported). Affects the Layout Section of the Design Sidebar for both Margin and Direction sections.
@@ -281,7 +281,7 @@ value: Should be any valid css value for margin and padding (px, %, em, or rem i
 ![Screenshot 2024-01-08 at 1 59 58 PM](https://github.com/contentful/experience-builder/assets/124832189/f31b2ad6-9e76-4722-91da-2f1718b9a3a4)
 ------------------------------------------------------------------
 
-`sizing`: ```[key: string]:[value: string]```
+`sizing` - ```[key: string]:[value: string]```
 
 key: Any valid string.
 value: Should be any valid css value for margin and padding (px, %, em, or rem is supported). Affects the Size Section of the Design Sidebar for both Height and Width when the fixed option is selected.
@@ -289,7 +289,7 @@ value: Should be any valid css value for margin and padding (px, %, em, or rem i
 ![Screenshot 2024-01-08 at 2 12 57 PM](https://github.com/contentful/experience-builder/assets/124832189/657e0de9-197b-4adc-a00e-6d6609976c11)
 ------------------------------------------------------------------
 
-`background`: ```[key: string]:[value: string]```
+`background` - ```[key: string]:[value: string]```
 
 key: Any valid string.
 value: Should be any valid color value like hexcode, RGBA, RGB, and named colors. Note that CSS variables are not officially supported for this field. Affects the Background Section of the Design Sidebar.
@@ -297,7 +297,7 @@ value: Should be any valid color value like hexcode, RGBA, RGB, and named colors
 ![Screenshot 2024-01-08 at 2 13 35 PM](https://github.com/contentful/experience-builder/assets/124832189/ad6cb931-3f18-4aee-8611-c673438a5557)
 ------------------------------------------------------------------
 
-`border`: ```[key: string]:{
+`border` - ```[key: string]:{
   width: string,
   style: 'outside' | 'inside'
   color: string
