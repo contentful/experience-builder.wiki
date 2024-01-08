@@ -310,6 +310,7 @@ Notice that for `spacing`, `sizing`, and `colors` that it's just a simple key-va
 `width`: Any valid css value for margin and padding (px, %, em, or rem is supported).\
 `style`: Must be one of 'outside' or 'inside'.\
 `color`: Any valid color value like hexcode, RGBA, RGB, and named colors. Note that CSS variables are not officially supported for this field.\
+
 ![Screenshot 2024-01-08 at 2 18 22 PM](https://github.com/contentful/experience-builder/assets/124832189/74148d13-8d34-4be0-9eaf-4c0b1310e3e9)
 ------------------------------------------------------------------
 
