@@ -300,7 +300,8 @@ Notice that for `spacing`, `sizing`, and `colors` that it's just a simple key-va
 ![Screenshot 2024-01-08 at 2 13 35 PM](https://github.com/contentful/experience-builder/assets/124832189/ad6cb931-3f18-4aee-8611-c673438a5557)
 ------------------------------------------------------------------
 
-`border` - ```
+`border` - 
+```
 [key: string]:{
   width: string,
   style: 'outside' | 'inside'
@@ -308,13 +309,13 @@ Notice that for `spacing`, `sizing`, and `colors` that it's just a simple key-va
 }
 ```
 
-`key`: Any valid string, value contains three parts.
+**key**: Any valid string, value contains three parts.
 
-`width`: Any valid css value for margin and padding (px, %, em, or rem is supported).
+**width**: Any valid css value for margin and padding (px, %, em, or rem is supported).
 
-`style`: Must be one of 'outside' or 'inside'.
+**style**: Must be one of 'outside' or 'inside'.
 
-`color`: Any valid color value like hexcode, RGBA, RGB, and named colors. Note that CSS variables are not officially supported for this field.
+**color**: Any valid color value like hexcode, RGBA, RGB, and named colors. Note that CSS variables are not officially supported for this field.
 
 ![Screenshot 2024-01-08 at 2 18 22 PM](https://github.com/contentful/experience-builder/assets/124832189/74148d13-8d34-4be0-9eaf-4c0b1310e3e9)
 ------------------------------------------------------------------
