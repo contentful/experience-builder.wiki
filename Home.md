@@ -271,7 +271,7 @@ defineDesignTokens(DesignTokensDefinition)
 
 Notice that for `spacing`, `sizing`, and `colors` that it's just a simple key-value object. `Border` however, is a more complex object where its values have three parts rather than just a single string value.
 
-##Design Token Documentation
+## Design Token Documentation
 
 **spacing** - ```[key: string]:[value: string]```\
 `key`: Any valid string.\
