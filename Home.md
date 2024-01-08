@@ -293,7 +293,7 @@ value: Should be any valid color value like hexcode, RGBA, RGB, and named colors
 ![Screenshot 2024-01-08 at 2 13 35 PM](https://github.com/contentful/experience-builder/assets/124832189/ad6cb931-3f18-4aee-8611-c673438a5557)
 
 
-'border': [key: string]:{
+`border`: [key: string]:{
   width: string,
   style: 'outside' | 'inside'
   color: string
