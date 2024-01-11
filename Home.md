@@ -265,4 +265,4 @@ defineDesignTokens({
 });
 ```
 
-To learn more about the design tokens, please refer to the [Design Tokens Definition Wiki page](https://github.com/contentful/experience-builder/wiki/Design-Tokens#Design-Tokens-Definition).
+To learn more about the design tokens, please refer to the [Design Tokens Definition Wiki page](https://github.com/contentful/experience-builder/wiki/Design-Tokens#design-tokens-definition).

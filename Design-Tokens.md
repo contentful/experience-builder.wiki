@@ -90,6 +90,8 @@ Affects the **Border** section of the Design sidebar.
 ### **fontSize**
 Affects the **Font Size** input control in the Text section of the Design sidebar.
 
+Note: The Font Size input control only displays when selecting a component that has enabled the 'cfFontSize' builtInStyle option in its component definition.
+
 ```ts
 [key: string]: string
 ```
@@ -101,6 +103,8 @@ Affects the **Font Size** input control in the Text section of the Design sideba
 
 ### **lineHeight**
 Affects the **Line Height** input control in the Text section of the Design sidebar.
+
+Note: The Line Height input control only displays when selecting a component that has enabled the 'cfLineHeight' builtInStyle option in its component definition.
 
 ```ts
 [key: string]: string
@@ -114,6 +118,8 @@ Affects the **Line Height** input control in the Text section of the Design side
 ### **letterSpacing**
 Affects the **Letter Spacing** input control in the Text section of the Design sidebar.
 
+Note: The Letter Spacing input control only displays when selecting a component that has enabled the 'cfLetterSpacing' builtInStyle option in its component definition.
+
 ```ts
 [key: string]: string
 ```
@@ -125,6 +131,8 @@ Affects the **Letter Spacing** input control in the Text section of the Design s
 
 ### **textColor**
 Affects the **Text Color** input control in the Text section of the Design sidebar.
+
+Note: The Text Color picker control only displays when selecting a component that has enabled the 'cfTextColor' builtInStyle option in its component definition.
 
 ```ts
 [key: string]: string
