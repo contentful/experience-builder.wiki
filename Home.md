@@ -232,85 +232,37 @@ export const Image = ({
 }
 ```
 
-## Registering Design Tokens
+To learn more about the component definitions and what features they provide, please refer to the [Component Definition schema](https://github.com/contentful/experience-builder/wiki/Component-Definition-schema).
 
-In order to define your design tokens import the `defineDesignTokens` hook.
+-------------------------------------------
+
+## Registering design tokens
+
+Design tokens allow you to easily manage and use consistent design values throughout experience builder.
+
+In order to define and register design tokens, you can import the `defineDesignTokens` function and provide your design tokens definition.
+
+Below you can see an example of a design tokens definition:
+
 ```ts
-import { defineDesignTokens } from '@contentful/experience-builder'
-```
+import { defineDesignTokens } from '@contentful/experience-builder';
 
-There are several key terms that are specifically tied to the Design sidebar in Experience Builder, namely `spacing`, `sizing`, `colors`, and `borders`. You are also free to define your own custom key-value pairings however you like, just keep in mind that the key terms listed are specifically reserved to affect the Design sidebar.
-
-Here's a quick example of a DesignTokenDefinition.
-```ts
-const DesignTokensDefinition = {
+// register design tokens
+defineDesignTokens({
   spacing: { XS: '4px', S: '16px', M: '32px', L: '64px', XL: '128px' },
   sizing: { XS: '16px', S: '100px', M: '300px', L: '600px', XL: '1024px' },
-  colors: {
-    "Slate": "#94a3b8",
-    "Azure": "azure",
-    "Orange": "#fdba74",
-    "Blue": "#0000Ff",
-    "Emerald": '#6ee7b7',
-    "Secondary": 'rgba(0, 255, 255, 0.5)',
-    "Primary": 'rgba(30, 25, 25, 0.75)',
-  },
+  color: { Slate: '#94a3b8', Azure: 'azure', Orange: '#fdba74', Blue: '#0000ff' },
   border: {
-    "Azure": { width: '20px', style: 'outside', color: Colors.Azure },
-    "Hero": { width: '20px', style: 'outside', color: "#ffaabb" },
-    "Card": { width: '10px', style: 'inside', color: "#ffccbb" },
-    "Carousel": { width: '15px', style: 'outside', color: 'rgba(30, 25, 25, 0.75)', },
-    "Callout": { width: '15px', style: 'outside', color: '#22c55e', },
-    "Case Study": { width: '15px', style: 'inside', color: '#0e7490', },
-    "Animal": { width: '25px', style: 'outside', color: '#8b5cf6', },
-    "Safari": { width: '8px', style: 'outside', color: 'rgba(127, 35, 105, 0.55)', },
-  }
-}
-defineDesignTokens(DesignTokensDefinition)
+    Azure: { width: '1px', style: 'outside', color: 'azure' },
+    Hero: { width: '2px', style: 'outside', color: '#ffaabb' },
+    Card: { width: '1px', style: 'inside', color: '#ffccbb' },
+    Carousel: { width: '2px', style: 'outside', color: 'rgba(30, 25, 25, 0.75)' },
+  },
+  fontSize: { XS: '12px', SM: '14px', MD: '16px', LG: '24px', XL: '32px' },
+  lineHeight: { XS: '1', SM: '1.25', MD: '1.5', LG: '200%' },
+  letterSpacing: { None: '0', XS: '0.05em', SM: '0.1em', MD: '0.15em', LG: '0.2em' },
+  textColor: { Dark: '#1a1a1a', Light: '#efefef', Slate: '#94a3b8' },
+});
 ```
 
-Notice that for `spacing`, `sizing`, and `colors` that it's just a simple key-value object. `border` however, is a more complex object where its values have three parts rather than just a single string value.
-
-## Design Token Documentation
-
-**spacing** - ```[key: string]:[value: string]``` - Affects the **Layout** section of the Design sidebar for both Margin and Direction sections.\
-`key`: Any valid string.\
-`value`: Should be any valid css value for margin and padding (px, %, em, or rem is supported).
-
-![Screenshot 2024-01-08 at 1 59 58 PM](https://github.com/contentful/experience-builder/assets/124832189/f31b2ad6-9e76-4722-91da-2f1718b9a3a4)
-------------------------------------------------------------------
-
-**sizing** - ```[key: string]:[value: string]``` - Affects the **Size** section of the Design sidebar for both Height and Width when the fixed option is selected.\
-`key`: Any valid string.\
-`value`: Should be any valid css value for height and width (px, %, em, or rem is supported).
-
-![Screenshot 2024-01-08 at 2 12 57 PM](https://github.com/contentful/experience-builder/assets/124832189/657e0de9-197b-4adc-a00e-6d6609976c11)
-------------------------------------------------------------------
-
-**background** - ```[key: string]:[value: string]``` - Affects the **Background** section of the Design sidebar.\
-`key`: Any valid string.\
-`value`: Should be any valid color value like hexcode, RGBA, RGB, and named colors. Note that CSS variables are not officially supported for this field.
-
-![Screenshot 2024-01-08 at 2 13 35 PM](https://github.com/contentful/experience-builder/assets/124832189/ad6cb931-3f18-4aee-8611-c673438a5557)
-------------------------------------------------------------------
-
-**border**
-```ts
-[key: string]: {
-  width: string,
-  style: 'outside' | 'inside'
-  color: string
-}
-```
-Affects the **Border** section of the Design sidebar.
-
-`key`: Any valid string.\
-`width`: Any valid css value for margin and padding (px, %, em, or rem is supported).\
-`style`: Must be one of 'outside' or 'inside'.\
-`color`: Any valid color value like hexcode, RGBA, RGB, and named colors. Note that CSS variables are not officially supported for this field.
-
-![Screenshot 2024-01-08 at 2 18 22 PM](https://github.com/contentful/experience-builder/assets/124832189/74148d13-8d34-4be0-9eaf-4c0b1310e3e9)
-------------------------------------------------------------------
-
-
-To learn more about the component definitions and what features they provide, please refer [to the dedicated page](https://github.com/contentful/experience-builder/wiki/Component-Definition-schema).
+To learn more about the design tokens, please refer to the [Design Tokens Definition Wiki page](https://github.com/contentful/experience-builder/wiki/Design-Tokens#Design-Tokens-Definition).
