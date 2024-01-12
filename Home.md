@@ -234,13 +234,13 @@ export const Image = ({
 
 To learn more about the component definitions and what features they provide, please refer to the [Component Definition schema](https://github.com/contentful/experience-builder/wiki/Component-Definition-schema).
 
--------------------------------------------
-
 ## Registering design tokens
 
-Design tokens allow you to easily manage and use consistent design values throughout experience builder.
+Design tokens allow you to easily manage and use consistent design values throughout Experience Builder.
 
-In order to define and register design tokens, you can import the `defineDesignTokens` function and provide your design tokens definition.
+To use design tokens, update to `@contentful/experience-builder` version `4.0.0-alpha.4` or later.
+
+To register design tokens, import the `defineDesignTokens` function and provide your design tokens definition.
 
 Below you can see an example of a design tokens definition:
 
@@ -265,4 +265,4 @@ defineDesignTokens({
 });
 ```
 
-To learn more about the design tokens, please refer to the [Design Tokens Definition Wiki page](https://github.com/contentful/experience-builder/wiki/Design-Tokens#design-tokens-definition).
+To learn more about the design tokens, please refer to the [Design Tokens Definition schema](https://github.com/contentful/experience-builder/wiki/Design-Tokens#design-tokens-definition-schema).

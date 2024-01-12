@@ -1,10 +1,12 @@
 ## Design Tokens
 
-Design tokens allow you to easily manage and use consistent design values throughout experience builder.
+Design tokens allow you to easily manage and use consistent design values throughout Experience Builder.
 
-In order to define and register design tokens, you can import the `defineDesignTokens` function and provide your design tokens definition.
+To use design tokens, update to `@contentful/experience-builder` version `4.0.0-alpha.4` or later.
 
-Below you can see an example of a design tokens definition:
+To register design tokens, import the `defineDesignTokens` function and provide your design tokens definition.
+
+Below you can see an example of design tokens definition:
 
 ```ts
 import { defineDesignTokens } from '@contentful/experience-builder';
@@ -27,51 +29,67 @@ defineDesignTokens({
 });
 ```
 
-The design sidebar in experience builder has key terms such as `spacing`, `sizing`, `color`, `border`, `fontSize`, `lineHeight`, `letterSpacing`, and `textColor`. These terms are reserved to affect the design sidebar. You can also define your own custom key-value pairings.
+## Design Tokens Definition schema
 
-The `border` design tokens are defined as an object with three parts, unlike other design tokens which are defined as simple key-value objects.
+In the Experience Builder's design sidebar, specific design tokens such as `spacing`, `sizing`, `color`, `border`, `fontSize`, `lineHeight`, `letterSpacing`, and `textColor` are used by input elements. These design tokens directly influence the design attributes within the sidebar. Additionally, you have the flexibility to define your own custom key-value pairings.
 
-## Design Tokens Definition
+Among these, the `border` design tokens are unique. They are defined as an object with three distinct parts, in contrast to other design tokens which are typically defined as straightforward key-value objects.
 
-### **spacing**
+----
+
+### Design Token: `spacing`
+
 Affects the **Layout** section of the Design sidebar for both Margin and Direction sections.
 
+**Type Definition:**
 ```ts
-[key: string]: string
+spacing: { [key: string]: string }
 ```
-- `key`: Any valid string.
-- `value`: Any valid css value for margin and padding (px, %, em, and rem is supported).
+
+**Properties:**
+- `key`: Name of the design token.
+- `value`: Any valid css value for margin and padding (px, %, em, and rem are supported).
 
 ![spacing-screenshot](https://github.com/contentful/experience-builder/assets/124832189/f31b2ad6-9e76-4722-91da-2f1718b9a3a4)
-------------------------------------------------------------------
 
-### **sizing**
+----
+
+### Design Token: `sizing`
 Affects the **Size** section of the Design sidebar for both Height and Width when the fixed option is selected.
 
+**Type Definition:**
 ```ts
 [key: string]: string
 ```
-- `key`: Any valid string.
-- `value`: Any valid css value for height and width (px, %, em, and rem is supported).
+
+**Properties:**
+- `key`: Name of the design token.
+- `value`: Any valid css value for height and width (px, %, em, and rem are supported).
 
 ![sizing-screenshot](https://github.com/contentful/experience-builder/assets/124832189/657e0de9-197b-4adc-a00e-6d6609976c11)
-------------------------------------------------------------------
 
-### **background**
+----
+
+### Design Token: `color`
 Affects the **Background** section of the Design sidebar.
 
+**Type Definition:**
 ```ts
 [key: string]: string
 ```
-- `key`: Any valid string.
+
+**Properties:**
+- `key`: Name of the design token.
 - `value`: Any valid color value like hexcode, RGBA, RGB, and named colors. Note that css variables are not officially supported for this field.
 
 ![background-screenshot](https://github.com/contentful/experience-builder/assets/124832189/ad6cb931-3f18-4aee-8611-c673438a5557)
-------------------------------------------------------------------
 
-### **border**
+----
+
+### Design Token: `border`
 Affects the **Border** section of the Design sidebar.
 
+**Type Definition:**
 ```ts
 [key: string]: {
     width: string
@@ -79,66 +97,77 @@ Affects the **Border** section of the Design sidebar.
     color: string
 }
 ```
-- `key`: Any valid string.
-- `value.width`: Any valid css value for margin and padding (px, %, em, and rem is supported).
+
+**Properties:**
+- `key`: Name of the design token.
+- `value.width`: Any valid css value for margin and padding (px, %, em, and rem are supported).
 - `value.style`: Must be one of 'outside' or 'inside'.
 - `value.color`: Any valid color value like hexcode, RGBA, RGB, and named colors. Note that css variables are not officially supported for this field.
 
 ![border-screenshot](https://github.com/contentful/experience-builder/assets/124832189/74148d13-8d34-4be0-9eaf-4c0b1310e3e9)
-------------------------------------------------------------------
 
-### **fontSize**
+----
+
+### Design Token: `fontSize`
 Affects the **Font Size** input control in the Text section of the Design sidebar.
 
-Note: The Font Size input control only displays when selecting a component that has enabled the 'cfFontSize' builtInStyle option in its component definition.
-
+**Type Definition:**
 ```ts
 [key: string]: string
 ```
-- `key`: Any valid string.
-- `value`: Any valid css value for font-size (px, pt, %, em, and rem is supported).
+
+**Properties:**
+- `key`: Name of the design token.
+- `value`: Any valid css value for font-size (px, pt, %, em, and rem are supported).
 
 ![font-sizescreenshot](https://github.com/contentful/experience-builder/assets/8539634/63939fef-7042-4c1b-a5d8-9eeb91a226fa)
-------------------------------------------------------------------
 
-### **lineHeight**
+----
+
+### Design Token: `lineHeight`
 Affects the **Line Height** input control in the Text section of the Design sidebar.
 
-Note: The Line Height input control only displays when selecting a component that has enabled the 'cfLineHeight' builtInStyle option in its component definition.
-
+**Type Definition:**
 ```ts
 [key: string]: string
 ```
-- `key`: Any valid string.
-- `value`: Any valid css value for line-height (number, px, %, em, and rem is supported).
+
+**Properties:**
+- `key`: Name of the design token.
+- `value`: Any valid css value for line-height (number, px, %, em, and rem are supported).
 
 ![line-height-screenshot](https://github.com/contentful/experience-builder/assets/8539634/45765312-9948-4aea-8120-baaff586515c)
-------------------------------------------------------------------
 
-### **letterSpacing**
+----
+
+### Design Token: `letterSpacing`
 Affects the **Letter Spacing** input control in the Text section of the Design sidebar.
 
-Note: The Letter Spacing input control only displays when selecting a component that has enabled the 'cfLetterSpacing' builtInStyle option in its component definition.
-
+**Type Definition:**
 ```ts
 [key: string]: string
 ```
-- `key`: Any valid string.
-- `value`: Any valid css value for letter-spacing (number, px, %, em, and rem is supported).
+
+**Properties:**
+- `key`: Name of the design token.
+- `value`: Any valid css value for letter-spacing (number, px, %, em, and rem are supported).
 
 ![letter-spacing-screenshot](https://github.com/contentful/experience-builder/assets/8539634/cfadf659-46cd-46b8-b640-be0984be7fae)
-------------------------------------------------------------------
 
-### **textColor**
+----
+
+### Design Token: `textColor`
 Affects the **Text Color** input control in the Text section of the Design sidebar.
 
-Note: The Text Color picker control only displays when selecting a component that has enabled the 'cfTextColor' builtInStyle option in its component definition.
-
+**Type Definition:**
 ```ts
 [key: string]: string
 ```
-- `key`: Any valid string.
+
+**Properties:**
+- `key`: Name of the design token.
 - `value`: Any valid color value like hexcode, RGBA, RGB, and named colors. Note that css variables are not officially supported for this field.
 
 ![text-color-screenshot](https://github.com/contentful/experience-builder/assets/8539634/73b6c954-6428-4ab3-a625-b6e2e5816170)
-------------------------------------------------------------------
+
+----
