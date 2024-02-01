@@ -145,3 +145,61 @@ defineComponents([
   }
 ]);
 ```
+
+## Built-In Components
+
+Contentful provides several built-in components such as Heading, Text, Rich Text, Image, and Button. You can enable or disable these components when defining your custom components using the `defineComponents` function.
+
+### Enabling All Built-In Components
+
+To enable all built-in components, simply call `defineComponents` with your custom component definitions. The built-in components are enabled by default.
+
+```ts
+defineComponents(
+  [
+    /* custom component definitions */
+  ]
+);
+```
+
+### Disabling All Built-In Components
+
+To disable all built-in components, pass an options object to `defineComponents` with `enabledBuiltInComponents` set to an empty array.
+
+```ts
+defineComponents(
+  [
+    /* custom component definitions */
+  ],
+  {
+    enabledBuiltInComponents: [],
+  }
+);
+```
+
+### Enabling Specific Built-In Components
+
+You can also choose to enable only specific built-in components. To do this, pass an array of the IDs of the components you want to enable to `enabledBuiltInComponents`.
+
+In the following example, all built-in components except the Image component are enabled:
+
+```ts
+import { CONTENTFUL_COMPONENTS } from '@contentful/experience-builder';
+
+defineComponents(
+  [
+    /* custom component definitions */
+  ],
+  {
+    enabledBuiltInComponents: [
+      CONTENTFUL_COMPONENTS.button.id,
+      CONTENTFUL_COMPONENTS.heading.id,
+      // CONTENTFUL_COMPONENTS.image.id, /* disabled */
+      CONTENTFUL_COMPONENTS.richText.id,
+      CONTENTFUL_COMPONENTS.text.id,
+    ],
+  }
+);
+```
+
+Note: The Image component is disabled in this example because its ID (`CONTENTFUL_COMPONENTS.image.id`) is not included in the `enabledBuiltInComponents` array.
