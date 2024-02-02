@@ -166,6 +166,8 @@ defineComponents(
 
 To disable all built-in components, pass an options object to `defineComponents` with `enabledBuiltInComponents` set to an empty array.
 
+To use this option, update to `@contentful/experience-builder` version `4.0.0-alpha.19` or later.
+
 ```ts
 defineComponents(
   [
@@ -180,6 +182,8 @@ defineComponents(
 ### Enabling Specific Built-In Components
 
 You can also choose to enable only specific built-in components. To do this, pass an array of the IDs of the components you want to enable to `enabledBuiltInComponents`.
+
+To use this option, update to `@contentful/experience-builder` version `4.0.0-alpha.19` or later.
 
 In the following example, all built-in components except the Image component are enabled:
 
