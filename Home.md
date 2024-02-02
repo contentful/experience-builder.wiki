@@ -33,7 +33,7 @@ The configuration consists of the following steps:
 
 Depending on your framework of choice, your configuration will be slightly different, however below you will see a simplified example of the configuration.
 
-Below you will find step by step explanation of the setup process. If you are looking for complete examples, you can find them [on the dedicated Wiki page](https://github.com/contentful/experience-builder/wiki/Setup-examples)
+Below you will find step by step explanation of the setup process. If you are looking for complete examples, you can find them on the [Setup examples Wiki page](https://github.com/contentful/experience-builder/wiki/Setup-examples)
 
 ## Import and configuration of the sdk
 
@@ -115,11 +115,8 @@ const Home = () => {
 
 We have defined the editable portion of our page (in this example it is the entire page).
 
-## Enabling pre-built components
-If you would like to enable a basic set of atomic components in your application, you can follow [this guide](https://github.com/contentful/experience-builder-toolkit/tree/development/packages/components)
-
 ## Using Storybook
-If your team uses Storybook, you can follow [this guide](https://github.com/contentful/experience-builder-toolkit/tree/development/packages/storybook-addon) to enable our Experience Builder Storybook plugin.
+If your team uses Storybook, you can follow [this guide](https://github.com/contentful/experience-builder/tree/development/packages/storybook-addon#readme) to enable our Experience Builder Storybook plugin.
 
 ## Registering components
 
@@ -150,7 +147,7 @@ defineComponents([
 ])
 ```
 
-Registration is done with the help of a `defineComponents` function which can be imported from our sdk. To learn more about component registration, please check the [dedicated page](https://github.com/contentful/experience-builder/wiki/Component-registration).
+Registration is done with the help of a `defineComponents` function which can be imported from our sdk. To learn more about component registration, please check the [Component Registration Wiki page](https://github.com/contentful/experience-builder/wiki/Component-registration).
 
 As you can see from the code above, for each component, we also import their component definition.
 
