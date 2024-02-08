@@ -148,19 +148,7 @@ defineComponents([
 
 ## Built-In Components
 
-Contentful provides several built-in components such as Heading, Text, Rich Text, Image, and Button. You can enable or disable these components when defining your custom components using the `defineComponents` function.
-
-### Enabling All Built-In Components
-
-To enable all built-in components, simply call `defineComponents` with your custom component definitions. The built-in components are enabled by default.
-
-```ts
-defineComponents(
-  [
-    /* custom component definitions */
-  ]
-);
-```
+Contentful provides some built-in basic components such as Heading, Text, Rich Text, Image, and Button. These basic components are enabled by default. If desired, you can disable these components when defining your custom components using the `defineComponents` function.
 
 ### Disabling All Built-In Components
 
