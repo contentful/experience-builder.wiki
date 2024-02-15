@@ -1,10 +1,8 @@
 This guide shows a few set up examples for usage with NextJS.
 
+# Using Pages Router
 
-
-## Using Pages Router
-
-### Server Side Rendering using Pages Router
+## Server Side Rendering using Pages Router
 
 When using pages router in NextJS, you can render your experience on the server. 
 
@@ -72,9 +70,7 @@ export default MyPage;
 
 ```
 
-
-
-### Client Side Rendering using Pages Router
+## Client Side Rendering using Pages Router
 
 When using client side rendering, fetching and displaying an experience is similar to how it is done in a normal single page application.
 
@@ -116,13 +112,13 @@ const MyComponent: React.FC = (props) => {
 export default MyComponent;
 ```
 
-## Using App Router
+# Using App Router
 
-### Server Side Rendering using App Router
+## Server Side Rendering using App Router
 
 Currently, Studio Experiences does not support server side rendering using the App Router in NextJS. We are looking into fixing this in an upcoming release. For now, your experience must be rendered client side (see below).
 
-### Client Side Rendering using App Router
+## Client Side Rendering using App Router
 
 When using client side rendering, fetching and displaying an experience is similar to how it is done in a normal single page application, except you add the 'use client' directive at the top of the component:
 
