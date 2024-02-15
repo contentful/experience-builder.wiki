@@ -67,7 +67,7 @@ Next, your component needs to be registered with the Experiences SDK. This is
 done with the help of the `defineComponents` function which can be imported from
 the `@contentful/experience-builder` package. We suggest registering your
 components once at the startup of your application; for example in the
-`index.tsx` (or like) file.
+**index.tsx** (or like) file.
 
 ```tsx
 import { defineComponents } from '@contentful/experience-builder';
