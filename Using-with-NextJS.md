@@ -1,4 +1,4 @@
-This guide shows a few set up examples for various React frameworks.
+This guide shows a few set up examples for usage with NextJS.
 
 ## NextJS Examples
 
