@@ -45,8 +45,9 @@ To use Studio Experiences, you will need to follow these steps:
 ## Create your component
 
 In this example, we will create a "Button" component. The component will be a
-simple React component which will render a button with a text. We'll be using
-TypeScript in all our examples, but you could use JavaScript as well.
+simple React component which will render a button with some text. 
+
+We'll be using TypeScript in all our examples, but you could use JavaScript as well.
 
 ```tsx
 import React from 'react';
