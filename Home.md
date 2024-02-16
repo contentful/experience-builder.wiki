@@ -193,14 +193,10 @@ defineDesignTokens({
     Blue: '#0000ff',
   },
   border: {
-    Azure: { width: '1px', style: 'outside', color: 'azure' },
-    Hero: { width: '2px', style: 'outside', color: '#ffaabb' },
-    Card: { width: '1px', style: 'inside', color: '#ffccbb' },
-    Carousel: {
-      width: '2px',
-      style: 'outside',
-      color: 'rgba(30, 25, 25, 0.75)',
-    },
+    Azure: { width: '1px', style: 'solid', color: 'azure' },
+    Hero: { width: '2px', style: 'dashed', color: '#ffaabb' },
+    Card: { width: '1px', style: 'solid', color: '#ffccbb' },
+    Carousel: { width: '2px', style: 'dotted', color: 'rgba(30, 25, 25, 0.75)' },
   },
   fontSize: { XS: '12px', SM: '14px', MD: '16px', LG: '24px', XL: '32px' },
   lineHeight: { XS: '1', SM: '1.25', MD: '1.5', LG: '200%' },
