@@ -17,10 +17,10 @@ defineDesignTokens({
   sizing: { XS: '16px', S: '100px', M: '300px', L: '600px', XL: '1024px' },
   color: { Slate: '#94a3b8', Azure: 'azure', Orange: '#fdba74', Blue: '#0000ff' },
   border: {
-    Azure: { width: '1px', style: 'outside', color: 'azure' },
-    Hero: { width: '2px', style: 'outside', color: '#ffaabb' },
-    Card: { width: '1px', style: 'inside', color: '#ffccbb' },
-    Carousel: { width: '2px', style: 'outside', color: 'rgba(30, 25, 25, 0.75)' },
+    Azure: { width: '1px', style: 'solid', color: 'azure' },
+    Hero: { width: '2px', style: 'dashed', color: '#ffaabb' },
+    Card: { width: '1px', style: 'solid', color: '#ffccbb' },
+    Carousel: { width: '2px', style: 'dotted', color: 'rgba(30, 25, 25, 0.75)' },
   },
   fontSize: { XS: '12px', SM: '14px', MD: '16px', LG: '24px', XL: '32px' },
   lineHeight: { XS: '1', SM: '1.25', MD: '1.5', LG: '200%' },
@@ -93,7 +93,7 @@ Affects the **Border** section of the Design sidebar.
 ```ts
 [key: string]: {
     width: string
-    style: 'inside' | 'outside'
+    style: 'solid' | 'dashed' | 'dotted'
     color: string
 }
 ```
@@ -101,7 +101,7 @@ Affects the **Border** section of the Design sidebar.
 **Properties:**
 - `key`: Name of the design token.
 - `value.width`: Any valid css value for margin and padding (px, %, em, and rem are supported).
-- `value.style`: Must be one of 'outside' or 'inside'.
+- `value.style`: Must be one of 'solid', 'dashed', or 'dotted'.
 - `value.color`: Any valid color value like hexcode, RGBA, RGB, and named colors. Note that css variables are not officially supported for this field.
 
 ![border-screenshot](https://github.com/contentful/experience-builder/assets/124832189/74148d13-8d34-4be0-9eaf-4c0b1310e3e9)
