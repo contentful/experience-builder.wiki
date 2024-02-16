@@ -82,7 +82,7 @@ Affects the **Background** section of the Design sidebar.
 - `key`: Name of the design token.
 - `value`: Any valid color value like hexcode, RGBA, RGB, and named colors. Note that css variables are not officially supported for this field.
 
-![background-screenshot](https://github.com/contentful/experience-builder/assets/124832189/ad6cb931-3f18-4aee-8611-c673438a5557)
+<img width="244" alt="Screenshot 2024-02-15 at 5 28 00 PM" src="https://github.com/contentful/experience-builder/assets/124832189/7e5fc9c7-69c8-43ab-b451-92613bc6a961">
 
 ----
 
@@ -104,7 +104,7 @@ Affects the **Border** section of the Design sidebar.
 - `value.style`: Must be one of 'solid', 'dashed', or 'dotted'.
 - `value.color`: Any valid color value like hexcode, RGBA, RGB, and named colors. Note that css variables are not officially supported for this field.
 
-![border-screenshot](https://github.com/contentful/experience-builder/assets/124832189/74148d13-8d34-4be0-9eaf-4c0b1310e3e9)
+<img width="246" alt="Screenshot 2024-02-15 at 5 27 10 PM" src="https://github.com/contentful/experience-builder/assets/124832189/456b8293-477c-49de-a356-52954b16e669">
 
 ----
 
