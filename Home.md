@@ -145,7 +145,7 @@ that we can use to display the experience.
 import React from 'react';
 import { ExperienceRoot, useFetchBySlug } from '@contentful/experience-builder';
 import { client } from './contentfulClient'; //Client created from the previous step
-const experienceTypeId = import.meta.env.VITE_CTFL_EXPERIENCE_TYPE_ID; //Content type id for the experience
+const experienceTypeId = process.env.CTFL_EXPERIENCE_TYPE_ID; //Content type id for the experience
 const localeCode = 'en-US'; //Locale code for the experience (could be dynamic)
 
 const MyComponent = () => {
