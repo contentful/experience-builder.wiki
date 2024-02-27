@@ -118,7 +118,7 @@ needed, please refer to the
 ```tsx
 import { createClient } from 'contentful';
 
-export const client = createClient({
+const client = createClient({
   // your space id
   space: process.env.CTFL_SPACE_ID,
   // your environment id
@@ -145,13 +145,14 @@ that we can use to display the experience.
 import React from 'react';
 import { ExperienceRoot, useFetchBySlug } from '@contentful/experience-builder';
 import { client } from './contentfulClient'; //Client created from the previous step
-const localeCode = 'en-US'; //Locale code for the experience
+const experienceTypeId = import.meta.env.VITE_CTFL_EXPERIENCE_TYPE_ID; //Content type id for the experience
+const localeCode = 'en-US'; //Locale code for the experience (could be dynamic)
 
 const MyComponent = () => {
   const { experience, isLoading, error } = useFetchBySlug({
     client,
     slug: 'homePage', //Could be fetched from the url,
-    experienceTypeId: experienceTypeId,
+    experienceTypeId,
     localeCode,
   });
 
