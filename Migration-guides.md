@@ -1,86 +1,24 @@
-## v2.6.0+
+## 0.0.1-alpha.2
 
-Starting from version `2.6.0` of our sdk, we expect the experience to be fetched outside of `<ExperienceRoot />`.
+How to upgrade to Experiences "@contentful/experiences-core": "0.0.1-alpha.2",
 
-### Deprecations
-* `useExperienceBuilder`
-* `slug` prop of `<ExperienceRoot />` is optional and marked as deprecated
+### Deprecations to new equivalent rename
+* `@contentful/experience-builder` to `@contentful/experiences-sdk-react`
+* `@contentful/experience-builder-core` to `@contentful/experiences-core`
+* `@contentful/experience-builder-components` to `@contentful/experiences-components-react`
+* `@contentful/experience-builder-visual-editor` to `@contentful/experiences-visual-editor-react`
+* `@contentful/experience-builder-storybook-addon` to `@contentful/experiences-storybook-addon`
+
+Npm packages of the new packages can be found here: https://www.npmjs.com/search?q=%40contentful%2Fexperiences
 
 ### Migration
+Reference: https://www.npmjs.com/package/@contentful/experiences-core
+1. Run `npm i @contentful/experiences-core` and ensure that your `package.json` contains `"@contentful/experiences-core": "0.0.1-alpha.2"
+2. Make sure to delete any references to `@contentful/experience-builder-core` in your `package.json`
+3. Ensure that all imports are changed so that it references `@contentful/experiences-core`
 
-Before `2.6.0`
+NOTE: If you are starting a fresh project, only the npm install step described in step 1 is needed.
 
-```tsx
-import { useExperienceBuilder, ExperienceRoot } from '@contentful/experience-builder'
-import { createClient } from 'contentful';
-
-const client = createClient({...});
-
-const App = () => {
-  const { experience, defineComponents } = useExperienceBuilder({
-     client,
-     mode: 'preview',
-     experienceTypeId: 'article'
-  })
-
-  const locale = router.locale;
-  const slug = router.slug;
-
-  useEffect(() => {
-    defineComponents([ { component: MyButton, definition: {...} }])
-  }, []);
-
-  return (
-     <ExperienceRoot experience={experience} slug={slug} locale={locale} />
-  );
-}
-```
-
-After `2.6.0`
-
-If we would describe the main change in one sentence - starting from 2.6.0 we expect all the data to be fetched outside of `<ExperienceRoot />`
-
-```tsx
-import { useFetchExperience, ExperienceRoot, defineComponents } from '@contentful/experience-builder'
-import { createClient } from 'contentful';
-
-const client = createClient({...});
-
-defineComponents([
-  { component: MyButton, definition: {...} }
-]);
-
-const App = () => {
-  const hasFetched = useRef(false);
-
-  const { experience, fetchBySlug } = useFetchExperience({
-     client,
-     mode: 'preview',
-  })
-
-  const locale = router.locale;
-  const slug = router.slug;
-
-  useEffect(() => {
-    if (!hasFetched.current) {
-       try {
-          fetchBySlug({ slug, locale, experienceTypeId: 'article' });
-       } catch (e) {
-         // handle error
-       }
-    }
-  }, [locale, slug]);
-
-
-  if (!experience) {
-    return null;
-  }
-
-  return (
-     <ExperienceRoot experience={experience} locale={locale} />
-  );
-}
-```
 ##
 ##
 
