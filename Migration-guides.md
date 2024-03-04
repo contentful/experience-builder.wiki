@@ -1,5 +1,4 @@
-## v0.0.1-alpha.2
-
+## "@contentful/experiences-core": "0.0.1-alpha.2",
 How to upgrade to Experiences "@contentful/experiences-core": "0.0.1-alpha.2",
 
 ### Deprecations to new equivalent rename
