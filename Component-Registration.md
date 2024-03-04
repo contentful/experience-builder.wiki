@@ -1,8 +1,8 @@
 ## Component Requirements
 
-In order to fully support experience builder, your registered components must match the following requirements:
-* Handle `className` property, to enable experience builder to apply styles to the instance of a registered component
-* Handle `onMouseDown`, `onClick` props. Experience builder prevents native click events (to avoid unnecessary redirects)
+In order to fully support Experiences, your registered components must match the following requirements:
+* Handle `className` property, to enable Experiences to apply styles to the instance of a registered component
+* Handle `onMouseDown`, `onClick` props. Experiences prevents native click events (to avoid unnecessary redirects)
 * Handle the following props which enable canvas interactions to function properly:
   - `data-cf-node-id`
   - `data-cf-node-block-id`
@@ -106,7 +106,7 @@ It can become useful in case for some reason you prefer to not register some com
 
 Components that are registered will be encapsulated within a `<div>` element, serving as a wrapping container for the component.
 
-All the styles generated from Experience Builder will be applied to the wrapping container instead of the component itself. This will make it so the additional styles don't interfere with your component's styles.
+All the styles generated from Experiences will be applied to the wrapping container instead of the component itself. This will make it so the additional styles don't interfere with your component's styles.
 
 ### Disabling the wrapping container
 
