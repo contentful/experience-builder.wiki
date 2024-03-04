@@ -1,6 +1,6 @@
 ## Design Tokens
 
-Design tokens allow you to easily manage and use consistent design values throughout Experience Builder.
+Design tokens allow you to easily manage and use consistent design values throughout Experiences.
 
 To use design tokens, update to `@contentful/experience-builder` version `4.0.0-alpha.4` or later.
 
@@ -31,7 +31,7 @@ defineDesignTokens({
 
 ## Design Tokens Definition schema
 
-In the Experience Builder's design sidebar, specific design tokens such as `spacing`, `sizing`, `color`, `border`, `fontSize`, `lineHeight`, `letterSpacing`, and `textColor` are used by input elements. These design tokens directly influence the design attributes within the sidebar. Additionally, you have the flexibility to define your own custom key-value pairings.
+In the Experiences' design sidebar, specific design tokens such as `spacing`, `sizing`, `color`, `border`, `fontSize`, `lineHeight`, `letterSpacing`, and `textColor` are used by input elements. These design tokens directly influence the design attributes within the sidebar. Additionally, you have the flexibility to define your own custom key-value pairings.
 
 Among these, the `border` design tokens are unique. They are defined as an object with three distinct parts, in contrast to other design tokens which are typically defined as straightforward key-value objects.
 
