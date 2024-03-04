@@ -15,7 +15,7 @@ Npm packages of the new packages can be found here: https://www.npmjs.com/search
 Reference: https://www.npmjs.com/package/@contentful/experiences-core
 1. Run `npm i @contentful/experiences-core` and ensure that your `package.json` contains ```"@contentful/experiences-core": "0.0.1-alpha.2"```
 2. Make sure to delete any references to `@contentful/experience-builder-core` in your `package.json`
-3. Ensure that all imports are changed so that it references `@contentful/experiences-core`
+3. Ensure that all imports in your code are changed so that it references `@contentful/experiences-core`
 
 NOTE: If you are starting a fresh project, only the npm install step described in step 1 is needed.
 
