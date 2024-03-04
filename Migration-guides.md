@@ -1,4 +1,4 @@
-## contentful/experiences-core: 0.0.1-alpha.2
+## Package rename to latest official alpha
 How to upgrade to Experiences "@contentful/experiences-core": "0.0.1-alpha.2",
 
 ### Deprecations to new equivalent rename
