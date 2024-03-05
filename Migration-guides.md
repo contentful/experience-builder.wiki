@@ -1,5 +1,5 @@
 ## Package rename to latest official alpha version
-How to upgrade to Experiences "@contentful/experiences-core": "0.0.1-alpha.2",
+How to upgrade to Experiences "@contentful/experiences-sdk-react": "0.0.1-alpha.2",
 
 ### Deprecations to new equivalent rename
 * `@contentful/experience-builder` to `@contentful/experiences-sdk-react`
@@ -11,7 +11,7 @@ How to upgrade to Experiences "@contentful/experiences-core": "0.0.1-alpha.2",
 Npm packages of the new packages can be found here: https://www.npmjs.com/search?q=%40contentful%2Fexperiences
 
 ### Migration
-Reference: https://www.npmjs.com/package/@contentful/experiences-core
+Reference: https://www.npmjs.com/package/@contentful/experiences-sdk-react
 1. Run `npm i @contentful/experiences-sdk-react` and ensure that your `package.json` contains ```"@contentful/experiences-sdk-react": "0.0.1-alpha.2"```
 2. Make sure to delete any references to `@contentful/experience-builder` in your `package.json` and then run `npm i`
 3. Ensure that all imports in your code are changed so that it references `@contentful/experiences-sdk-react`
