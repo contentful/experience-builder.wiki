@@ -1,7 +1,7 @@
 ## Package rename to latest official alpha version
 How to upgrade to Experiences "@contentful/experiences-sdk-react": "0.0.1-alpha.2",
 
-### Deprecations to new equivalent rename
+### Deprecations to new equivalent renames
 * `@contentful/experience-builder` to `@contentful/experiences-sdk-react`
 * `@contentful/experience-builder-core` to `@contentful/experiences-core`
 * `@contentful/experience-builder-components` to `@contentful/experiences-components-react`
