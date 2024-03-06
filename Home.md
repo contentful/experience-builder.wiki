@@ -173,7 +173,7 @@ Design tokens allow you to easily manage and use consistent design values
 throughout Studio Experiences.
 
 To use design tokens, update to `@contentful/experiences-sdk-react` version
-`4.0.0-alpha.4` or later.
+`0.0.1-alpha.2` or later.
 
 To register design tokens, import the `defineDesignTokens` function and provide
 your design tokens definition.
