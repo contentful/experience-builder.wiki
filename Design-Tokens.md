@@ -50,7 +50,7 @@ spacing: { [key: string]: string }
 - `key`: Name of the design token.
 - `value`: Any valid css value for margin and padding (px, %, em, and rem are supported).
 
-![spacing-screenshot](https://github.com/contentful/experience-builder/assets/124832189/f31b2ad6-9e76-4722-91da-2f1718b9a3a4)
+<img width="260" alt="Screenshot 2024-03-06 at 10 05 21 AM" src="https://github.com/contentful/experience-builder/assets/124832189/2a8385a9-25cc-45c8-8b63-6ab91b1b32e3">
 
 ----
 
@@ -66,7 +66,7 @@ Affects the **Size** section of the Design sidebar for both Height and Width whe
 - `key`: Name of the design token.
 - `value`: Any valid css value for height and width (px, %, em, and rem are supported).
 
-![sizing-screenshot](https://github.com/contentful/experience-builder/assets/124832189/657e0de9-197b-4adc-a00e-6d6609976c11)
+<img width="259" alt="Screenshot 2024-03-06 at 10 05 50 AM" src="https://github.com/contentful/experience-builder/assets/124832189/ae585120-b2d7-4572-818c-46d19f767e40">
 
 ----
 
@@ -82,7 +82,7 @@ Affects the **Background** section of the Design sidebar.
 - `key`: Name of the design token.
 - `value`: Any valid color value like hexcode, RGBA, RGB, and named colors. Note that css variables are not officially supported for this field.
 
-<img width="244" alt="Screenshot 2024-02-15 at 5 28 00 PM" src="https://github.com/contentful/experience-builder/assets/124832189/7e5fc9c7-69c8-43ab-b451-92613bc6a961">
+<img width="256" alt="Screenshot 2024-03-06 at 10 06 08 AM" src="https://github.com/contentful/experience-builder/assets/124832189/b7d1e87e-5d7c-45f7-b8d9-e60461a11485">
 
 ----
 
@@ -104,7 +104,7 @@ Affects the **Border** section of the Design sidebar.
 - `value.style`: Must be one of 'solid', 'dashed', or 'dotted'.
 - `value.color`: Any valid color value like hexcode, RGBA, RGB, and named colors. Note that css variables are not officially supported for this field.
 
-<img width="246" alt="Screenshot 2024-02-15 at 5 27 10 PM" src="https://github.com/contentful/experience-builder/assets/124832189/456b8293-477c-49de-a356-52954b16e669">
+<img width="257" alt="Screenshot 2024-03-06 at 10 09 38 AM" src="https://github.com/contentful/experience-builder/assets/124832189/e6d5dfc1-3dd2-4cd9-9317-bc0c1e404da9">
 
 ----
 
