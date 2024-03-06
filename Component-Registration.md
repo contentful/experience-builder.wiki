@@ -154,7 +154,7 @@ Contentful provides some built-in basic components such as Heading, Text, Rich T
 
 To disable all built-in components, pass an options object to `defineComponents` with `enabledBuiltInComponents` set to an empty array.
 
-To use this option, update to `@contentful/experiences-sdk-react` version `4.0.0-alpha.19` or later.
+To use this option, update to `@contentful/experiences-sdk-react` version `0.0.1-alpha.2` or later.
 
 ```ts
 defineComponents(
@@ -171,7 +171,7 @@ defineComponents(
 
 You can also choose to enable only specific built-in components. To do this, pass an array of the IDs of the components you want to enable to `enabledBuiltInComponents`.
 
-To use this option, update to `@contentful/experiences-sdk-react` version `4.0.0-alpha.19` or later.
+To use this option, update to `@contentful/experiences-sdk-react` version `0.0.1-alpha.2` or later.
 
 In the following example, all built-in components except the Image component are enabled:
 
