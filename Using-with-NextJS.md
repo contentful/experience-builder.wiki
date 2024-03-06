@@ -20,7 +20,7 @@ import {
   fetchBySlug,
   ExperienceRoot,
   createExperience,
-} from '@contentful/experience-builder';
+} from '@contentful/experiences-sdk-react';
 import { GetServerSidePropsContext, InferGetServerSidePropsType } from 'next';
 
 const accessToken = process.env.NEXT_PUBLIC_CTFL_ACCESS_TOKEN!;
@@ -80,7 +80,7 @@ import { createClient } from 'contentful';
 import {
   ExperienceRoot,
   useFetchBySlug,
-} from '@contentful/experience-builder';
+} from '@contentful/experiences-sdk-react';
 
 const accessToken = process.env.NEXT_PUBLIC_CTFL_ACCESS_TOKEN!;
 const space = process.env.NEXT_PUBLIC_CTFL_SPACE!;
@@ -126,7 +126,7 @@ When using client side rendering, fetching and displaying an experience is simil
 'use client';
 import React from 'react';
 import { createClient } from 'contentful';
-import { ExperienceRoot, useFetchBySlug } from '@contentful/experience-builder';
+import { ExperienceRoot, useFetchBySlug } from '@contentful/experiences-sdk-react';
 
 const accessToken = process.env.NEXT_PUBLIC_CTFL_ACCESS_TOKEN!;
 const space = process.env.NEXT_PUBLIC_CTFL_SPACE!;
