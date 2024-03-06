@@ -22,13 +22,13 @@ tutorial</a> published on our web site.
 For npm:
 
 ```
-npm install @contentful/experience-builder -S
+npm install @contentful/experiences-sdk-react -S
 ```
 
 For yarn:
 
 ```
-yarn add @contentful/experience-builder
+yarn add @contentful/experiences-sdk-react
 ```
 
 # Usage
@@ -65,12 +65,12 @@ export const ButtonComponent: React.FC<ButtonComponentProps> = ({ text }) => {
 
 Next, your component needs to be registered with the Experiences SDK. This is
 done with the help of the `defineComponents` function which can be imported from
-the `@contentful/experience-builder` package. We suggest registering your
+the `@contentful/experiences-sdk-react` package. We suggest registering your
 components once at the startup of your application; for example in the
 **index.tsx** (or like) file.
 
 ```tsx
-import { defineComponents } from '@contentful/experience-builder';
+import { defineComponents } from '@contentful/experiences-sdk-react';
 import { Button } from './components/Button';
 
 defineComponents([
@@ -136,14 +136,14 @@ across the different components that use Experiences.
 ## Fetch and display the experience
 
 Now that we have our client, we can use it to fetch the experience. We will use
-the `useFetchBySlug` hook from the `@contentful/experience-builder` package to
+the `useFetchBySlug` hook from the `@contentful/experiences-sdk-react` package to
 fetch the experience by its slug (configured in the settings tab for the
 experience). This hook will return the experience and a few other properties
 that we can use to display the experience.
 
 ```tsx
 import React from 'react';
-import { ExperienceRoot, useFetchBySlug } from '@contentful/experience-builder';
+import { ExperienceRoot, useFetchBySlug } from '@contentful/experiences-sdk-react';
 import { client } from './contentfulClient'; //Client created from the previous step
 const experienceTypeId = process.env.CTFL_EXPERIENCE_TYPE_ID; //Content type id for the experience
 const localeCode = 'en-US'; //Locale code for the experience (could be dynamic)
@@ -172,7 +172,7 @@ const MyComponent = () => {
 Design tokens allow you to easily manage and use consistent design values
 throughout Studio Experiences.
 
-To use design tokens, update to `@contentful/experience-builder` version
+To use design tokens, update to `@contentful/experiences-sdk-react` version
 `4.0.0-alpha.4` or later.
 
 To register design tokens, import the `defineDesignTokens` function and provide
@@ -181,7 +181,7 @@ your design tokens definition.
 Below you can see an example of a design tokens definition:
 
 ```ts
-import { defineDesignTokens } from '@contentful/experience-builder';
+import { defineDesignTokens } from '@contentful/experiences-sdk-react';
 
 // register design tokens
 defineDesignTokens({
