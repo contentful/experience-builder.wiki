@@ -9,7 +9,7 @@ To register design tokens, import the `defineDesignTokens` function and provide 
 Below you can see an example of design tokens definition:
 
 ```ts
-import { defineDesignTokens } from '@contentful/experience-builder';
+import { defineDesignTokens } from '@contentful/experiences-sdk-react';
 
 // register design tokens
 defineDesignTokens({
