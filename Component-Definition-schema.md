@@ -3,7 +3,7 @@
 A component definition is a javascript object of the following required properties:
 
 ```ts
-import type { ComponentDefinition } from '@contentful/experience-builder'
+import type { ComponentDefinition } from '@contentful/experiences-sdk-react'
 
 const componentDefinition: ComponentDefinition = {
    id: string;
@@ -124,7 +124,7 @@ Such variables are rendered in a specific tab - Design tab.
 You can enable the built in style widgets that are out of the box supported in sections and containers for your imported components. 
 
 ```ts
-import type { ComponentDefinition } from '@contentful/experience-builder';
+import type { ComponentDefinition } from '@contentful/experiences-sdk-react';
 
 export const subheadingComponentDefinition: ComponentDefinition = {
   id: 'subheading',
@@ -158,7 +158,7 @@ To use a built in style with a custom default value:
 
 The following example demonstrates a component definition that uses the built in styles for margin and padding. The margin widget will be enabled with the standard default value, while the padding widget is enabled with a custom default value of `'0 10px 0 10px'`:
 ```ts
-import type { ComponentDefinition } from '@contentful/experience-builder';
+import type { ComponentDefinition } from '@contentful/experiences-sdk-react';
 
 const exampleComponentDefinition: ComponentDefinition = {
    id: 'example',
