@@ -48,7 +48,7 @@ We believe that it would be safer and more reliable to register all components f
 In order to apply it, import the `defineComponents` directly from our side sdk
 
 ```ts
-import { defineComponents } from '@contentful/experience-builder';
+import { defineComponents } from '@contentful/experiences-sdk-react';
 
 import { Component1, Component2 } from '/components';
 import { component1Definition, component2Definition } from '/componentDefinitions';
@@ -75,7 +75,7 @@ You can also get `defineComponents` function returned from the `useExperienceBui
 
 ```tsx
 import { useEffect } from 'react';
-import { useExperienceBuilder } from '@contentful/experience-builder';
+import { useExperienceBuilder } from '@contentful/experiences-sdk-react';
 
 import { Component1, Component2 } from '/components';
 import { component1Definition, component2Definition } from '/componentDefinitions';
@@ -113,7 +113,7 @@ All the styles generated from Experiences will be applied to the wrapping contai
 The wrapping container can be disabled by setting the `wrapComponent` option to `false` in the component registration.
 
 ```ts
-import { defineComponents } from '@contentful/experience-builder';
+import { defineComponents } from '@contentful/experiences-sdk-react';
 
 import { Component } from '/components';
 import { componentDefinition } from '/componentDefinitions';
@@ -132,7 +132,7 @@ defineComponents([
 The wrapping container tag can be changed by setting the `wrapContainerTag` option in the component registration.
 
 ```ts
-import { defineComponents } from '@contentful/experience-builder';
+import { defineComponents } from '@contentful/experiences-sdk-react';
 
 import { Component } from '/components';
 import { componentDefinition } from '/componentDefinitions';
@@ -154,7 +154,7 @@ Contentful provides some built-in basic components such as Heading, Text, Rich T
 
 To disable all built-in components, pass an options object to `defineComponents` with `enabledBuiltInComponents` set to an empty array.
 
-To use this option, update to `@contentful/experience-builder` version `4.0.0-alpha.19` or later.
+To use this option, update to `@contentful/experiences-sdk-react` version `4.0.0-alpha.19` or later.
 
 ```ts
 defineComponents(
@@ -171,12 +171,12 @@ defineComponents(
 
 You can also choose to enable only specific built-in components. To do this, pass an array of the IDs of the components you want to enable to `enabledBuiltInComponents`.
 
-To use this option, update to `@contentful/experience-builder` version `4.0.0-alpha.19` or later.
+To use this option, update to `@contentful/experiences-sdk-react` version `4.0.0-alpha.19` or later.
 
 In the following example, all built-in components except the Image component are enabled:
 
 ```ts
-import { CONTENTFUL_COMPONENTS } from '@contentful/experience-builder';
+import { CONTENTFUL_COMPONENTS } from '@contentful/experiences-sdk-react';
 
 defineComponents(
   [
