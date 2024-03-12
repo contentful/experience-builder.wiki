@@ -224,7 +224,7 @@ Below you can see the full JSON example of the Experience Type.
 
 # Preview Configuration
 
-<img align="right" width="297" alt="Screenshot 2023-11-09 at 15 50 27" src="https://github.com/contentful/experience-builder/assets/4171202/18eea2c1-2c9a-4f9f-937b-92dc86ba8b74">
+<img width="252" alt="Screenshot 2024-03-12 at 9 26 18 AM" src="https://github.com/contentful/experience-builder/assets/124832189/72c1416d-d673-4974-8e11-fece9eb6ba1a">
 
 Experiences has to know a URL of the server, which hosts the web app, in order to render it on canvas in the `iframe`.
 
