@@ -102,6 +102,23 @@ As you can see, the function is identical and is used the same way, however you 
 
 It can become useful in case for some reason you prefer to not register some components from the start and instead register them later dynamically.
 
+### Enabling tooltips for Registered Components
+Notice how in the `ComponentDefinition` type that there's an optional tooltip field defined as 
+```
+  tooltip?: {
+    imageUrl?: string;
+    description: string;
+  };
+```
+
+When defining a tooltip, only the description is required. However, you are also able to provide your editors with a visual description of the registered component along with the description. With these options, you are enabled to customize a powerful educational experience for your users.
+
+Defining just the description will output a tooltip like
+![Screenshot 2024-03-14 at 10 53 27 AM](https://github.com/contentful/experience-builder/assets/124832189/94d0b8e0-a9be-4fd7-a262-5283db7e6902)
+
+Providing an image url along with a description with output a tooltip like
+![Screenshot 2024-03-14 at 10 53 41 AM](https://github.com/contentful/experience-builder/assets/124832189/56ce56e4-1af1-4ee7-8ac6-5a1c6c84e345)
+
 ## Component Wrapper
 
 Components that are registered will be encapsulated within a `<div>` element, serving as a wrapping container for the component.
