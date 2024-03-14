@@ -116,10 +116,12 @@ When defining a tooltip, only the description is required. However, you are also
 Defining just the description will output a tooltip like
 
 ![Screenshot 2024-03-14 at 10 53 27 AM](https://github.com/contentful/experience-builder/assets/124832189/94d0b8e0-a9be-4fd7-a262-5283db7e6902)
+----
 
 Providing an image url along with a description with output a tooltip like
 
 ![Screenshot 2024-03-14 at 10 53 41 AM](https://github.com/contentful/experience-builder/assets/124832189/56ce56e4-1af1-4ee7-8ac6-5a1c6c84e345)
+----
 
 ## Component Wrapper
 
