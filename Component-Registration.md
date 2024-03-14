@@ -113,6 +113,8 @@ Notice how in the `ComponentDefinition` type that there's an optional tooltip fi
 
 When defining a tooltip, only the description is required. However, you are also able to provide your editors with a visual description of the registered component along with the description. With these options, you are enabled to customize a powerful educational experience for your users.
 
+----
+
 Defining just the description will output a tooltip like
 
 ![Screenshot 2024-03-14 at 10 58 13 AM](https://github.com/contentful/experience-builder/assets/124832189/88379d23-ad8a-4fe5-a182-47c16042857d)
