@@ -118,6 +118,7 @@ When defining a tooltip, only the description is required. However, you are also
 Defining just the description will output a tooltip like
 
 ![Screenshot 2024-03-14 at 10 58 13 AM](https://github.com/contentful/experience-builder/assets/124832189/88379d23-ad8a-4fe5-a182-47c16042857d)
+
 ----
 
 Providing an image url along with a description with output a tooltip like
