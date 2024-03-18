@@ -10,7 +10,7 @@ const componentDefinition: ComponentDefinition = {
    name: string;
    variables: {
       [variableName]: {
-         type: 'Text' | 'RichText' | 'Number' | 'Date' | 'Boolean' | 'Location' | 'Object';  
+         type: 'Text' | 'RichText' | 'Number' | 'Date' | 'Boolean' | 'Location' | 'Media' | 'Object';  
       },
       ...
    }
@@ -31,13 +31,13 @@ category  |  false  |  string  |  undefined  |  <img src="https://github.com/con
 children  |  false  |  boolean  |  false  |  Indicates whether such component supports nesting. If `true` - such component can be used as a container and other components can be nested within as `children` elements
 thumbnailUrl  |  false  |  string  |  undefined  |  <img src="https://github.com/contentful/experience-builder/assets/4171202/8476b90f-4877-484d-8aa1-79ed33919262" alt="Registered component card with thumbnail image on it" align="right" /> The image provided will be rendered within the registered component card in the Experiences canvas
 variables  |  true  |  object  |  undefined  |  Key-value pair, where key is the prop name (defined by component implementation) and value is [the variable definition](https://github.com/contentful/experience-builder/wiki/Component-Definition-schema#variable-definition)
-builtInStyles  |  false  |  Array<string>  |  ['cfMargin']  |  For each value provided, the Experiences canvas UI will render a dedicated control, which for selecting a respective style value. Such style value will then be provided into the registered component as `className` prop. <br><br> Possible values: ['cfHorizontalAlignment', 'cfVerticalAlignment', 'cfMargin', 'cfPadding', 'cfBackgroundColor', 'cfWidth', 'cfMaxWidth', 'cfHeight', 'cfFlexDirection', 'cfFlexWrap', 'cfBorder', 'cfGap', 'cfBackgroundImageUrl', 'cfBackgroundImageScaling', 'cfBackgroundImageAlignment', 'cfFontSize', 'cfFontWeight', 'cfLineHeight', 'cfLetterSpacing', 'cfTextColor', 'cfTextAlign', 'cfTextTransform', 'cfTextBold', 'cfTextItalic', 'cfTextUnderline']. <br><br> Please [check below](https://github.com/contentful/experience-builder/wiki/Component-Definition-schema#using-built-in-styles) for an example
+builtInStyles  |  false  |  Array<string>  |  ['cfMargin']  |  For each value provided, the Experiences canvas UI will render a dedicated control, which for selecting a respective style value. Such style value will then be provided into the registered component as `className` prop. <br><br> Possible values: ['cfHorizontalAlignment', 'cfVerticalAlignment', 'cfMargin', 'cfPadding', 'cfBackgroundColor', 'cfWidth', 'cfMaxWidth', 'cfHeight', 'cfFlexDirection', 'cfFlexWrap', 'cfBorder', 'cfGap', 'cfImageAsset', 'cfImageOptions', 'cfBackgroundImageUrl', 'cfBackgroundImageOptions', 'cfFontSize', 'cfFontWeight', 'cfLineHeight', 'cfLetterSpacing', 'cfTextColor', 'cfTextAlign', 'cfTextTransform', 'cfTextBold', 'cfTextItalic', 'cfTextUnderline']. <br><br> Please [check below](https://github.com/contentful/experience-builder/wiki/Component-Definition-schema#using-built-in-styles) for an example
 
 ### Variable Definition
 
 Property  |  Required  | Value Type |  Default Value  |  Description
 ---|---|---|---|---
-type  |  true  |  string  |  undefined  |  Data type of the prop, expected by a component. Possible values: `Text`, `RichText`, `Number`, `Date`, `Boolean`, `Location`, `Object`
+type  |  true  |  string  |  undefined  |  Data type of the prop, expected by a component. Possible values: `Text`, `RichText`, `Number`, `Date`, `Boolean`, `Location`, `Media`, `Object`
 validations  |  false  |  object  |  undefined  |  At the moment only `in` validation is implemented, which allows to define pre-defined values, which will be displayed in Experiences `<select>` control
 group  |  false  |  string  |  'content'  |  Possible values: `style`, `content`. Marks a prop as a design variable if `style` is provided. Design variables get hardcoded in the experience entry and do not allow binding (getting a value by a reference from an existing entry or asset). Read more about it [below in this document](https://github.com/contentful/experience-builder/wiki/Component-Definition-schema#variable-types-in-experience-builder)
 description  |  false  |  string  |  undefined  | Description to the variable. Can be a place to give a user friendly explanation of the variable's purpose. A hint will be rendered as part of the control in the Experiences UI
