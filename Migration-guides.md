@@ -2,6 +2,8 @@
 
 BREAKING CHANGE:
 
+In alpha.12, the basic component ids have all been renamed to be prefixed with 'contentful-'. This means that any existing experiences that use basic components won't work until the old components are updated with the new.
+
 Any existing experiences using the basic components will need to be updated. To do so, import and run the `maintainBasicComponentIdsWithoutPrefix` method and run it early on in your application (before the first `ExperienceRoot` is rendered) like so:
 
 ```tsx
