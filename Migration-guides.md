@@ -1,4 +1,4 @@
-## alpha.12
+## @contentful/experiences-sdk-react alpha.12
 
 BREAKING CHANGE:
 
